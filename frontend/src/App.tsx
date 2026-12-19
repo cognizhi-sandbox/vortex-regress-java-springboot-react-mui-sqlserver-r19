@@ -1,3 +1,4 @@
+import Box from "@mui/material/Box";
 import CssBaseline from "@mui/material/CssBaseline";
 import { ThemeProvider } from "@mui/material/styles";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -5,9 +6,10 @@ import { createBrowserRouter, RouterProvider } from "react-router";
 
 import { SignInProvider } from "./auth/session";
 import { AppShell } from "./components/AppShell";
+import { EmptyFrame } from "./components/EmptyFrame";
 import { retryUnlessRefused, type AuthConfig } from "./lib/api";
 import { AccountPage } from "./pages/AccountPage";
-import { HomePage } from "./pages/HomePage";
+import { LandingPage } from "./pages/LandingPage";
 import { theme } from "./theme";
 
 const queryClient = new QueryClient({
@@ -19,8 +21,16 @@ const router = createBrowserRouter(
     {
       element: <AppShell />,
       children: [
-        { path: "/", element: <HomePage /> },
+        { path: "/", element: <LandingPage /> },
         { path: "/account", element: <AccountPage /> },
+        {
+          path: "*",
+          element: (
+            <Box sx={{ p: 4 }}>
+              <EmptyFrame title="Page not found" hint="This page does not exist (yet)." />
+            </Box>
+          ),
+        },
       ],
     },
   ],
