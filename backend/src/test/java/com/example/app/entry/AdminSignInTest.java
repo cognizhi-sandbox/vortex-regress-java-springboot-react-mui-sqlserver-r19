@@ -46,7 +46,7 @@ class AdminSignInTest {
   @Test
   void mayRecordAnEntry() {
     given(service.save(any(), any()))
-        .willReturn(new EntryView(1, LocalDate.now(), BigDecimal.ONE, null, Instant.now()));
+        .willReturn(new EntryView(1, "u", LocalDate.now(), BigDecimal.ONE, null, Instant.now()));
     assertThat(
             mvc.post()
                 .uri("/api/entries")
