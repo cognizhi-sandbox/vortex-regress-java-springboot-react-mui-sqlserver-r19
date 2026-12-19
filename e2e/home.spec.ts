@@ -1,11 +1,11 @@
 import { expect, test } from "@playwright/test";
 
-test("the home page greets the world and shows the first user from the database", async ({
-  page,
-}) => {
+test("the landing page links to both primary areas", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Hello, world" })).toBeVisible();
-  await expect(page.getByText("Ada Lovelace")).toBeVisible();
+  const main = page.getByRole("main");
+  await expect(main.getByRole("heading", { name: "Time entries" })).toBeVisible();
+  await expect(main.getByRole("link", { name: /record a time entry/i })).toBeVisible();
+  await expect(main.getByRole("link", { name: /review entries/i })).toBeVisible();
 });
 
 test("the API reads a user through the frontend's /api", async ({ request }) => {

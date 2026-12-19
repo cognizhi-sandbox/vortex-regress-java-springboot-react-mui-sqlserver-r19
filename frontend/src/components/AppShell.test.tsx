@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { describe, expect, it, vi } from "vitest";
 
@@ -24,6 +24,26 @@ function shell() {
 }
 
 describe("AppShell", () => {
+  it("[CGNZ96-C-0003] renders the page inside the shared header, navigation and footer", () => {
+    shell();
+    const main = screen.getByRole("main");
+    expect(main.textContent).toContain("Home page");
+    expect(screen.getByRole("banner")).toBeDefined();
+    expect(screen.getByRole("contentinfo")).toBeDefined();
+    const nav = screen.getByRole("navigation");
+    expect(main.contains(nav)).toBe(false);
+  });
+
+  it("[CGNZ96-C-0002] the navigation links home and to both primary areas", () => {
+    shell();
+    const nav = screen.getByRole("navigation");
+    const hrefs = within(nav)
+      .getAllByRole("link")
+      .map((a) => a.getAttribute("href"));
+    expect(hrefs).toEqual(expect.arrayContaining(["/", "/record-time-entry", "/review-entries"]));
+    expect(within(nav).getByRole("link", { name: /^home$/i })).toBeDefined();
+  });
+
   it("offers the provider when there is no session", async () => {
     signIn.state = { ...signIn.state, enabled: true, isSignedIn: false, isLoading: false };
     shell();

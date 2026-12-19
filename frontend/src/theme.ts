@@ -10,4 +10,14 @@ export const theme = createTheme({
   palette: tokens.palette,
   typography: tokens.typography,
   shape: tokens.shape,
+  components: {
+    MuiCssBaseline: {
+      styleOverrides: {
+        ":focus-visible": {
+          outline: `2px solid ${tokens.palette.primary.main}`,
+          outlineOffset: 2,
+        },
+      },
+    },
+  },
 });
