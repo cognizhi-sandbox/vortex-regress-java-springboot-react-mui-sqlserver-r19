@@ -64,7 +64,7 @@ class TimeEntryControllerTest {
   @DisplayName("[CGNZ96-C-0027] a save answers within one second")
   void answersQuickly() {
     given(service.save(eq("user-1"), any()))
-        .willReturn(new EntryView(1, LocalDate.now(), BigDecimal.ONE, null, Instant.now()));
+        .willReturn(new EntryView(1, "u", LocalDate.now(), BigDecimal.ONE, null, Instant.now()));
     long start = System.nanoTime();
     var result = mvc.perform(post(issuer.token("Reader"), body(today(), "1", null)));
     assertThat(System.nanoTime() - start).isLessThan(1_000_000_000L);
@@ -74,7 +74,7 @@ class TimeEntryControllerTest {
   @Test
   void answersTheStoredEntry() {
     given(service.save(eq("user-1"), any()))
-        .willReturn(new EntryView(7, LocalDate.of(2026, 12, 1), new BigDecimal("2.5"), "a b", Instant.now()));
+        .willReturn(new EntryView(7, "u", LocalDate.of(2026, 12, 1), new BigDecimal("2.5"), "a b", Instant.now()));
     assertThat(post(issuer.token("Admin"), body("2026-12-01", "2.5", "a b")))
         .hasStatus(HttpStatus.CREATED)
         .bodyJson()
@@ -111,7 +111,7 @@ class TimeEntryControllerTest {
   @Test
   void acceptsTheBoundaries() {
     given(service.save(eq("user-1"), any()))
-        .willReturn(new EntryView(1, LocalDate.now(), BigDecimal.ONE, null, Instant.now()));
+        .willReturn(new EntryView(1, "u", LocalDate.now(), BigDecimal.ONE, null, Instant.now()));
     assertThat(post(issuer.token("Reader"), body(today(), "24", "x".repeat(500))))
         .hasStatus(HttpStatus.CREATED);
     assertThat(post(issuer.token("Reader"), body(today(), "0.01", null))).hasStatus(HttpStatus.CREATED);
