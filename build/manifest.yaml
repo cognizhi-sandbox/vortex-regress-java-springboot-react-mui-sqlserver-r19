@@ -1,0 +1,107 @@
+schemaVersion: 1
+program:
+  key: time-entries
+  title: "Time entries"
+  source: authored
+  generator: vortex-authored-spec
+  sourceRef: vortex/authored/1599677e
+capabilities:
+  - slug: record-time-entry
+    title: "Record a time entry"
+    order: 1
+    dependsOn: []
+    priority: 0
+    change:
+      dir: openspec/changes/sx-record-time-entry
+      specCapabilities:
+        - record-time-entry
+    canvas:
+      problem: "People need to record the hours they worked on a date, with a short note. Entries must be checked in the browser and again on the server, tidied by the database, announced to the Notification service, and saved fast."
+      solution: "A time entry form (Date, Hours, Note, Save) for any signed-in user, with identical browser and server validation, a SQL Server table of entries kept indefinitely whose note the database trims and collapses, a call to Notification (notification.v1, POST /v1/notifications) after each save that never blocks the user, and health, a saved-entries Prometheus counter and one log line per save."
+      userStories:
+        - "As a Reader, I want to record the hours I worked on a date with a note, so that my time is on record."
+        - "As an Admin, I want to record my own time entries, so that my hours are on record like anyone else's."
+        - "As a user, I want invalid hours or a future date refused with a clear error, so that I do not save wrong entries."
+        - "As an operator, I want health, a saved-entries metric and a log line per save, so that I can watch the application."
+      acceptanceCriteria:
+        - "Time entry storage — Entry saved: the entry read back holds user, date, hours, note and created time"
+        - "Time entry storage — No deletion: no endpoint of the API deletes an entry"
+        - "Save response time — Normal save: the response to a valid entry arrives within 1 second"
+        - "Health, metric and log — Counter increments: /actuator/prometheus shows N+1 after an entry is saved"
+        - "Health, metric and log — Log line: exactly one log line records the save"
+        - "Health, metric and log — Health: the health endpoint reports UP"
+        - "Server-side validation — Hours out of range: a request with hours 0 or 24.5 is rejected with a problem-details error and nothing is stored"
+        - "Server-side validation — Future date: a request dated tomorrow is rejected and nothing is stored"
+        - "Server-side validation — Boundary: hours 24 with today's date is accepted"
+        - "Several entries per day — Two entries same date: both 24-hour entries are stored"
+        - "Entry form — Reader saves: the entry is stored after a Reader fills Date, Hours and Note and presses Save"
+        - "Entry form — Admin saves: the entry is stored after an Admin fills the form and presses Save"
+        - "Entry form — Not signed in: the save endpoint answers 401"
+        - "Browser-side validation — Invalid hours: an error shows for Hours 25 and no request is sent"
+        - "Browser-side validation — Future date: an error shows for a future Date and no request is sent"
+        - "Note optional and bounded — No note: a valid entry with an empty Note is accepted"
+        - "Note optional and bounded — Note too long: a Note of 501 characters is rejected"
+        - "Note optional and bounded — Note at limit: a Note of 500 characters is accepted"
+        - "Note tidied by the database — Spaces tidied: a Note of '  a   b  ' is stored as 'a b'"
+        - "Note tidied by the database — Direct insert: a row inserted directly in the database has its note tidied the same way"
+        - "Notification on save — Notification sent: one POST /v1/notifications request is made to the Notification service"
+        - "Notification failure tolerated — Notification down: the entry is stored, the failure is logged and the user receives a success response"
+      outOfScope:
+        - "Listing, charting, week locking and holidays, which belong to the review capability."
+        - "Deleting entries."
+      risksAssumptions: []
+      techStack: []
+      affectedCode: []
+    evidence:
+      irRefs: [IV-5d5b53e8-43ccc02b-001, IV-5d5b53e8-483bc581-001, IV-5d5b53e8-483bc581-002, IV-5d5b53e8-c25177b2-001, IV-5d5b53e8-c25177b2-002, IV-5d5b53e8-cef1365f-001, IV-5d5b53e8-cef1365f-002, IV-5d5b53e8-cef1365f-003, IV-5d5b53e8-cef1365f-004, IV-5d5b53e8-cef1365f-005, IV-5d5b53e8-cef1365f-006]
+      reviewedBy: null
+      reviewedAt: null
+  - slug: review-entries
+    title: "Review entries"
+    order: 2
+    dependsOn: [record-time-entry]
+    priority: 0
+    change:
+      dir: openspec/changes/sx-review-entries
+      specCapabilities:
+        - review-entries
+    canvas:
+      problem: "Users who record time entries need to look back at them. An Admin also needs to review everyone's entries and to lock a week so that its entries stop changing."
+      solution: "A sortable table of the user's own entries, newest first, with locked-week entries marked; a chart of total hours per day read from a database view, with public holidays of the user's country marked from the Holidays service (holidays.v3); an Admin-only control labelled Everyone's entries that the server enforces; and an Admin-only, irreversible lock of a week through a stored procedure."
+      userStories:
+        - "As a Reader, I want to see my own entries newest first in a sortable table, so that I can look back at my time."
+        - "As a user, I want a chart of total hours per day with public holidays marked, so that I can see my pattern of work."
+        - "As an Admin, I want to switch to everyone's entries, so that I can review the whole team's time."
+        - "As an Admin, I want to lock a week, so that its entries can no longer be added or changed."
+      acceptanceCriteria:
+        - "Locked weeks storage — A locked week is recorded: a row holds the Monday 2026-12-14, the Admin who locked it and the time"
+        - "Locked weeks storage — A locked week is kept: the locked week is still stored when the product runs later"
+        - "Own entries table — Default order: only the user's entries are listed, the latest date first"
+        - "Own entries table — Sorting: rows are ordered by hours when the user sorts by hours"
+        - "Daily totals chart — Totals shown: the date with entries of 3 and 4 hours shows 7 hours, as returned by the database view"
+        - "Everyone's entries for Admin — Admin switches: the table lists all users' entries and the chart shows totals across all users"
+        - "Everyone's entries for Admin — Admin switches back: only the Admin's own entries and totals are shown"
+        - "Holiday marks on the chart — Holiday inside the range: a charted date listed by the Holidays service for the user's country is marked as a public holiday"
+        - "Country from the sign-in token — Claim present: the country code NZ is used for a token with country claim NZ"
+        - "Country from the sign-in token — Claim absent: the configured default country is used"
+        - "Holidays service unavailable — Service fails: the chart shows hours per day with no holiday marks and no error page"
+        - "Locked entries visible and marked — Entry in a locked week: the entry is listed and marked as locked"
+        - "Reader cannot see others' entries — Control hidden: no Everyone's entries control is offered to a Reader"
+        - "Reader cannot see others' entries — Server refuses: the server answers 403 and returns no entries"
+        - "Admin locks a week — Admin locks: the application calls the stored procedure and the week Monday to Sunday is locked"
+        - "Admin locks a week — Reader refused: the server answers 403 and nothing is locked"
+        - "Locked week is final — Add refused: the save is refused for any user, including an Admin, and nothing is stored"
+        - "Locked week is final — Change refused: the change to an entry in a locked week is refused"
+        - "Locked week is final — No unlock: no way to unlock the week is offered"
+      outOfScope:
+        - "Deleting entries."
+        - "Unlocking a week."
+        - "A per-day hours limit."
+        - "Roles beyond Admin and Reader."
+      risksAssumptions: []
+      techStack: []
+      affectedCode: []
+    evidence:
+      irRefs: [IV-5d5b53e8-43ccc02b-002, IV-5d5b53e8-85ef3c07-001, IV-5d5b53e8-85ef3c07-002, IV-5d5b53e8-85ef3c07-003, IV-5d5b53e8-85ef3c07-004, IV-5d5b53e8-85ef3c07-005, IV-5d5b53e8-85ef3c07-006, IV-5d5b53e8-85ef3c07-007, IV-5d5b53e8-90e3e6fa-001, IV-5d5b53e8-c25177b2-003, IV-5d5b53e8-c25177b2-004]
+      reviewedBy: null
+      reviewedAt: null
