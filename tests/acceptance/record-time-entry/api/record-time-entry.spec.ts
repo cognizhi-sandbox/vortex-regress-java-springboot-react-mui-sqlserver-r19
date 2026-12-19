@@ -184,7 +184,8 @@ test("[CGNZ96-C-0026] no endpoint deletes an entry", async ({ request }) => {
   const user = person("Admin");
   const note = tag("c26");
   expect((await save(request, user, { note })).status()).toBeLessThan(300);
-  const docs = await (await request.get("/v3/api-docs")).json();
+  // The frontend proxy forwards only /api and /actuator, so the contract is read from the backend itself.
+  const docs = await (await request.get("http://127.0.0.1:8181/v3/api-docs")).json();
   const methods: string[] = [];
   for (const [path, item] of Object.entries<Json>(docs.paths ?? {})) {
     for (const m of Object.keys(item)) methods.push(`${m.toLowerCase()} ${path}`);
