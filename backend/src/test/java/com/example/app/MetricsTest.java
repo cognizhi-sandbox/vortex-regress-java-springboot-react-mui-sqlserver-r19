@@ -31,7 +31,12 @@ class MetricsTest {
   }
 
   @Test
-  void refusesTheMetersWithNoToken() {
-    assertThat(mvc.get().uri("/actuator/prometheus")).hasStatus(HttpStatus.UNAUTHORIZED);
+  void servesThePrometheusScrapeWithNoToken() {
+    assertThat(mvc.get().uri("/actuator/prometheus")).hasStatusOk();
+  }
+
+  @Test
+  void refusesOtherMetersWithNoToken() {
+    assertThat(mvc.get().uri("/actuator/metrics")).hasStatus(HttpStatus.UNAUTHORIZED);
   }
 }

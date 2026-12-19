@@ -42,6 +42,8 @@ public class SecurityConfig {
     "/api/hello",
     "/api/auth-config",
     "/actuator/health/**",
+    // The metrics scrape: the saved-entries counter is read with no token (locked acceptance C-0028).
+    "/actuator/prometheus",
     "/v3/api-docs/**",
     "/swagger-ui/**",
     "/swagger-ui.html"
