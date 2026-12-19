@@ -1,0 +1,219 @@
+{
+  "key": "CGNZ96-MCK-1",
+  "mockup": "artifacts/CGNZ96-S-0001/design/mockup-landing-page.html",
+  "url": "http://127.0.0.1:5190/",
+  "width": 1440,
+  "at": "2026-12-19T20:01:12.185Z",
+  "pixelDifference": 0.0407,
+  "pageHeights": {
+    "mockup": 900,
+    "built": 900
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded"
+    },
+    "built": {
+      "system-ui": "loaded"
+    },
+    "builtNotLoaded": []
+  },
+  "differences": [
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "box",
+      "mockup": "215x56",
+      "built": "215x48"
+    },
+    {
+      "kind": "missing",
+      "text": "Workspace",
+      "mockup": "div at 12,72"
+    },
+    {
+      "kind": "style",
+      "text": "Home",
+      "prop": "size",
+      "mockup": "14px",
+      "built": "16px"
+    },
+    {
+      "kind": "style",
+      "text": "Home",
+      "prop": "weight",
+      "mockup": "500",
+      "built": "400"
+    },
+    {
+      "kind": "style",
+      "text": "Home",
+      "prop": "position",
+      "mockup": "12,104",
+      "built": "12,60"
+    },
+    {
+      "kind": "missing",
+      "text": "Record time entry",
+      "mockup": "a at 12,146"
+    },
+    {
+      "kind": "style",
+      "text": "Review entries",
+      "prop": "size",
+      "mockup": "14px",
+      "built": "16px"
+    },
+    {
+      "kind": "style",
+      "text": "Review entries",
+      "prop": "weight",
+      "mockup": "500",
+      "built": "400"
+    },
+    {
+      "kind": "style",
+      "text": "Review entries",
+      "prop": "position",
+      "mockup": "12,188",
+      "built": "12,144"
+    },
+    {
+      "kind": "style",
+      "text": "Account",
+      "prop": "weight",
+      "mockup": "500",
+      "built": "600"
+    },
+    {
+      "kind": "style",
+      "text": "Account",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "Account",
+      "prop": "box",
+      "mockup": "215x40",
+      "built": "64x37"
+    },
+    {
+      "kind": "style",
+      "text": "Account",
+      "prop": "position",
+      "mockup": "12,842",
+      "built": "1352,9"
+    },
+    {
+      "kind": "missing",
+      "text": "DW",
+      "mockup": "span at 1155,12"
+    },
+    {
+      "kind": "missing",
+      "text": "Dana Whitfield",
+      "mockup": "div at 1197,11"
+    },
+    {
+      "kind": "missing",
+      "text": "Reader",
+      "mockup": "div at 1197,29"
+    },
+    {
+      "kind": "missing",
+      "text": "Sign out",
+      "mockup": "button at 1304,10"
+    },
+    {
+      "kind": "missing",
+      "text": "Welcome, Dana",
+      "mockup": "h1 at 272,80"
+    },
+    {
+      "kind": "style",
+      "text": "Record the hours you work and review them by day.",
+      "prop": "size",
+      "mockup": "14px",
+      "built": "16px"
+    },
+    {
+      "kind": "style",
+      "text": "Record the hours you work and review them by day.",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "Record the hours you work and review them by day.",
+      "prop": "box",
+      "mockup": "314x21",
+      "built": "1136x24"
+    },
+    {
+      "kind": "style",
+      "text": "Log the hours you worked on a date, with a short note. Hours run from more than 0 up to 24, and dates can’t be in the future.",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "Log the hours you worked on a date, with a short note. Hours run from more than 0 up to 24, and dates can’t be in the future.",
+      "prop": "position",
+      "mockup": "293,263",
+      "built": "293,209"
+    },
+    {
+      "kind": "missing",
+      "text": "Review entries See your entries newest first in a sortable table, and your total hours per day on a chart with public holidays marked. Review entries",
+      "mockup": "a at 852,160"
+    },
+    {
+      "kind": "style",
+      "text": "See your entries newest first in a sortable table, and your total hours per day on a chart with public holidays marked.",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "See your entries newest first in a sortable table, and your total hours per day on a chart with public holidays marked.",
+      "prop": "position",
+      "mockup": "873,263",
+      "built": "873,209"
+    },
+    {
+      "kind": "missing",
+      "text": "You work with your own entries only. Weeks run Monday to Sunday; entries in a locked week can be viewed but not added or changed.",
+      "mockup": "span at 366,450"
+    },
+    {
+      "kind": "missing",
+      "text": "Signed in with Microsoft",
+      "mockup": "span at 353,868"
+    },
+    {
+      "kind": "extra",
+      "text": "Record a time entry",
+      "built": "a at 12,102"
+    },
+    {
+      "kind": "extra",
+      "text": "Record a time entry →",
+      "built": "p at 293,351"
+    },
+    {
+      "kind": "extra",
+      "text": "Review entries See your entries newest first in a sortable table, and your total hours per day on a chart with public holidays marked. Review entries →",
+      "built": "a at 852,160"
+    },
+    {
+      "kind": "extra",
+      "text": "Review entries →",
+      "built": "p at 873,351"
+    }
+  ]
+}
