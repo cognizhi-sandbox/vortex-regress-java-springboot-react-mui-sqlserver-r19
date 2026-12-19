@@ -93,7 +93,7 @@ test("[CGNZ96-C-0011] an Admin turning on Everyone's entries sees all users' ent
   const totals = page.waitForResponse(
     (r) => /daily-totals/.test(r.url()) && /everyone/.test(r.url()) && r.ok(),
   );
-  await page.getByRole("checkbox", { name: /everyone's entries/i }).check();
+  await page.getByLabel("Everyone's entries", { exact: true }).check();
   const body = JSON.stringify(await (await totals).json());
   await expect(page.getByRole("grid")).toContainText("c11-a");
   await expect(page.getByRole("grid")).toContainText("c11-b");
@@ -111,7 +111,7 @@ test("[CGNZ96-C-0012] turning Everyone's entries off shows only the Admin's own 
   expect((await saveEntry(request, admin, { date: "2026-12-08", hours: 1, note: "c12-admin" })).ok()).toBe(true);
   expect((await saveEntry(request, other, { date: "2026-12-08", hours: 2, note: "c12-other" })).ok()).toBe(true);
   await openReview(page, admin);
-  const toggle = page.getByRole("checkbox", { name: /everyone's entries/i });
+  const toggle = page.getByLabel("Everyone's entries", { exact: true });
   await toggle.check();
   await expect(page.getByRole("grid")).toContainText("c12-other");
   const totals = page.waitForResponse((r) => /daily-totals/.test(r.url()) && !/everyone/.test(r.url()) && r.ok());
@@ -134,19 +134,19 @@ test("[CGNZ96-C-0017] an entry in a locked week is listed and carries a locked m
   await openReview(page, reader);
   const lockedRow = page.getByRole("row").filter({ hasText: "c17-locked" });
   await expect(lockedRow).toHaveCount(1);
-  await expect(lockedRow.getByText(/locked/i).or(lockedRow.getByLabel(/locked/i)).first()).toBeVisible();
+  await expect(lockedRow.getByText(/locked/i).or(lockedRow.getByTitle(/locked/i)).first()).toBeVisible();
   const openRow = page.getByRole("row").filter({ hasText: "c17-open" });
-  await expect(openRow.getByText(/locked/i).or(openRow.getByLabel(/locked/i))).toHaveCount(0);
+  await expect(openRow.getByText(/locked/i).or(openRow.getByTitle(/locked/i))).toHaveCount(0);
 });
 
 // case: CGNZ96-C-0018@v1
 test("[CGNZ96-C-0018] a Reader is not offered Everyone's entries", async ({ page }) => {
   await openReview(page, person("Reader"));
-  await expect(page.getByLabel(/everyone's entries/i)).toHaveCount(0);
+  await expect(page.getByLabel("Everyone's entries", { exact: true })).toHaveCount(0);
   await expect(page.getByText(/everyone's entries/i)).toHaveCount(0);
   // The control does show for an Admin, so its absence above means something.
   await openReview(page, person("Admin"));
-  await expect(page.getByLabel(/everyone's entries/i)).toBeVisible();
+  await expect(page.getByLabel("Everyone's entries", { exact: true })).toBeVisible();
 });
 
 // case: CGNZ96-C-0024@v1
