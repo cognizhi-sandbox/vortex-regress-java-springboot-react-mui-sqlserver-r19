@@ -15,3 +15,25 @@ Table `time_entry`: id, user (subject from the token), entry_date, hours (decima
 ## Observability and performance
 
 Actuator health, a Micrometer `Counter` of saved entries exposed at `/actuator/prometheus`, and one SLF4J log line per save. The save path is one insert plus a bounded-timeout notification call, targeting under one second.
+
+## Target design
+
+### Components
+
+- Backend (`backend/`, package `com.example.app.entry`): `TimeEntryController` (POST `/api/entries`, Admin or Reader role checked by `@PreAuthorize`), a Spring Data JPA `TimeEntryRepository`, the `TimeEntry` entity, a request record validated by Jakarta Bean Validation, and a `NotificationClient`. The controller answers a record, never the entity. No endpoint deletes an entry.
+- Frontend (`frontend/`): an entry page in `RequireSignIn` with a React Hook Form and a Zod schema carrying the same rules as the server, fields labelled Date, Hours and Note, and a Save button; the request goes through `apiFetch()` and a TanStack Query mutation.
+- Observability: Actuator health, a Micrometer `Counter` of saved entries at `/actuator/prometheus`, one SLF4J log line per save.
+
+### Data
+
+- Table `time_entry`: id, user (token subject), entry date, hours (decimal), note (nullable, 500 characters), created time. Several entries per user and date; no unique key and no daily total limit; kept indefinitely.
+- A database trigger in `db/objects.sql` trims the note and collapses runs of spaces on every insert or update, so every way of saving stores the same note. `db/schema.sql` is regenerated from the entity.
+
+### Interfaces
+
+- Provided: POST `/api/entries`, 401 without sign-in, 400 problem details (RFC 9457) when hours are not more than 0 and at most 24, the date is in the future, or the note is over 500 characters.
+- Consumed: `notification.v1` (Notification) POST `/v1/notifications` through one `RestClient` client, address from `VORTEX_INTERFACE_URL_NOTIFICATION_V1`, a short timeout and no retry. It is called after the save; a failure is caught and logged and the response stays a success. The save answers within one second.
+
+### Stack choices
+
+Spring Boot 4.2.0, Spring Data JPA 4.2.0 and Hibernate 7.4.15.Final over SQL Server 2022; Hibernate Validator for the rules; Spring Security 7.2.0 resource server; Micrometer and Actuator for health and the metric; React Hook Form 7.93.0 with Zod 4.6.7. Tests: JUnit with `@WebMvcTest`, WireMock for Notification, `@SpringBootTest` on the throwaway database for the trigger, Vitest, Playwright.

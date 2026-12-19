@@ -26,3 +26,27 @@
 - API-106/ARC-105/AVL-002: the Holidays client sets its timeout and error mapping in one place; no retry beyond a safe GET.
 - DATA-102: schema changes are versioned in `schema.sql`/`objects.sql`.
 - A11Y-001: table and chart have accessible names and a text alternative.
+
+## Target design
+
+### Components
+
+- Backend (`backend/`, package `entry`): a paged, sortable list controller (default newest first; `scope=everyone` requires the Admin role, else 403 problem details), a daily-totals endpoint reading the database view, and an Admin-only week-lock endpoint that calls the stored procedure.
+- Holidays client: one `RestClient` client for `holidays.v3`, with timeout and error mapping in one place; on failure it returns no holidays so the chart renders without marks. The country comes from the token's country claim, with a configured default when it is absent.
+- Frontend (`frontend/`): a Review page in `RequireSignIn` with a MUI X Data Grid (sortable, locked rows marked), a MUI X Charts chart of hours per day with holiday marks, and an Everyone's entries switch rendered only for an Admin; the server enforces the role, the UI only hides the control. Calls use `apiFetch()`, Zod schemas and TanStack Query. Table and chart carry accessible names and a text alternative.
+
+### Data
+
+- Table `locked_week`: week start (a Monday, primary key), locked by, locked at; kept indefinitely, never deleted, no unlock. Entity and regenerated `db/schema.sql`.
+- View `daily_totals` in `db/objects.sql`: total hours per day per user, plus totals across all users. The page does no summing.
+- Stored procedure `lock_week` in `db/objects.sql`: checks the date is a Monday, inserts the row, errors if the week is already locked.
+- A trigger in `db/objects.sql` on `time_entry` rejects an insert or update dated in a locked week, for everyone including Admins; the save path maps the error to problem details. Listed entries carry a locked flag.
+
+### Interfaces
+
+- Provided: GET `/api/entries`, GET `/api/entries/daily-totals`, POST `/api/weeks/{weekStart}/lock` (Admin only, 403 for a Reader), documented by springdoc.
+- Consumed: `holidays.v3` (Holidays) GET `/api/v3/PublicHolidays/{year}/{countryCode}`, address from `VORTEX_INTERFACE_URL_HOLIDAYS_V3`, a timeout and a retry only because a GET is safe to repeat.
+
+### Stack choices
+
+MUI X Data Grid 9.19.0 and MUI X Charts 9.19.0; Spring Boot 4.2.0 with Spring Data JPA, SQL Server 2022 views, procedure and triggers; Spring RestClient 7.1.0 for Holidays; Spring Security 7.2.0 for the role checks. Tests: `@WebMvcTest` with Admin and Reader tokens, WireMock for Holidays, `@SpringBootTest` on the throwaway database for the view, procedure and trigger, Vitest, Playwright.
