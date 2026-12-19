@@ -38,7 +38,11 @@ test("[CGNZ96-C-0004] a page with no data renders the shared empty frame", async
     route.fulfill({ status: 200, contentType: "application/json", body: "[]" }),
   );
   await page.goto(DATA_PAGE);
-  await expect(page.getByTestId("empty-frame")).toBeVisible();
+  const frame = page.getByTestId("empty-frame");
+  await expect(frame).toBeVisible();
+  // The frame replaces the page content: no data table is shown beside it.
+  await expect(page.getByRole("grid")).toHaveCount(0);
+  await expect(page.getByRole("table")).toHaveCount(0);
 });
 
 // case: CGNZ96-C-0005@v1
@@ -54,7 +58,9 @@ test("[CGNZ96-C-0005] a failed load renders the shared error frame and retry loa
     return route.fulfill({
       status: 200,
       contentType: "application/json",
-      body: JSON.stringify([{ id: 1 }]),
+      body: JSON.stringify([
+        { id: 1, date: "2026-12-10", entryDate: "2026-12-10", hours: 3, note: "shell-c5-loaded" },
+      ]),
     });
   });
   await page.goto(DATA_PAGE);
@@ -62,5 +68,7 @@ test("[CGNZ96-C-0005] a failed load renders the shared error frame and retry loa
   await expect(frame).toBeVisible();
   await frame.getByRole("button", { name: /retry/i }).click();
   await expect(page.getByTestId("error-frame")).toHaveCount(0);
+  // The page content appears from the successful response.
+  await expect(page.getByRole("main")).toContainText("shell-c5-loaded");
   expect(calls).toBeGreaterThanOrEqual(2);
 });
