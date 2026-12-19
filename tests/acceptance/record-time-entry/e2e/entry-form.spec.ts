@@ -45,12 +45,11 @@ async function saveThroughForm(page: Page, request: APIRequestContext, role: "Re
   const sent = res.request().postDataJSON() as Record<string, unknown>;
   expect(sent.note).toBe(note);
   expect(Number(sent.hours)).toBe(2.5);
-  // Once the list route exists, the saved entry must also be readable back.
+  // The entry must be stored: read it back from the list route, which must exist (no fallback).
   const list = await request.get("/api/entries", { headers: bearer(who) });
-  if (list.status() !== 404 && list.status() !== 405) {
-    const stored = (await entriesOf(request, who)).find((e) => e.note === note);
-    expect(Number(stored?.hours)).toBe(2.5);
-  }
+  expect(list.status()).toBe(200);
+  const stored = (await entriesOf(request, who)).find((e) => e.note === note);
+  expect(Number(stored?.hours)).toBe(2.5);
 }
 
 // case: CGNZ96-C-0035@v1
