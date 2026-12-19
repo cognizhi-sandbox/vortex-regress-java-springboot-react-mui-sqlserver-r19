@@ -1,6 +1,10 @@
 package com.example.app.config;
 
+import java.time.Duration;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicLong;
+import org.springframework.cache.Cache;
+import org.springframework.cache.concurrent.ConcurrentMapCache;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -16,7 +20,6 @@ import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.jwt.JwtClaimNames;
 import org.springframework.security.oauth2.jwt.JwtClaimValidator;
 import org.springframework.security.oauth2.jwt.JwtDecoder;
-import org.springframework.security.oauth2.jwt.JwtDecoders;
 import org.springframework.security.oauth2.jwt.JwtValidators;
 import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
 import org.springframework.security.oauth2.jwt.SupplierJwtDecoder;
@@ -48,6 +51,9 @@ public class SecurityConfig {
     "/swagger-ui/**",
     "/swagger-ui.html"
   };
+
+  /** The shortest gap between two key refetches caused by a token that fails. */
+  static final Duration REFETCH_GAP = Duration.ofMillis(200);
 
   @Bean
   SecurityFilterChain api(HttpSecurity http, SignInProperties signIn) throws Exception {
@@ -109,29 +115,48 @@ public class SecurityConfig {
             JwtValidators.createDefaultWithIssuer(signIn.issuerUri()),
             new JwtClaimValidator<List<String>>(
                 JwtClaimNames.AUD, aud -> aud != null && aud.contains(signIn.audience())));
-    return new SupplierJwtDecoder(
-        () -> {
-          NimbusJwtDecoder decoder =
-              signIn.jwkSetUri().isBlank()
-                  ? (NimbusJwtDecoder) JwtDecoders.fromIssuerLocation(signIn.issuerUri())
-                  : NimbusJwtDecoder.withJwkSetUri(signIn.jwkSetUri())
-                      // The algorithms a provider signs with; discovery reads them from the keys.
-                      .jwsAlgorithms(
-                          algs ->
-                              algs.addAll(
-                                  List.of(
-                                      SignatureAlgorithm.RS256,
-                                      SignatureAlgorithm.RS384,
-                                      SignatureAlgorithm.RS512,
-                                      SignatureAlgorithm.PS256,
-                                      SignatureAlgorithm.PS384,
-                                      SignatureAlgorithm.PS512,
-                                      SignatureAlgorithm.ES256,
-                                      SignatureAlgorithm.ES384,
-                                      SignatureAlgorithm.ES512)))
-                      .build();
-          decoder.setJwtValidator(validator);
-          return decoder;
-        });
+    // The provider's keys are cached; a token that fails (a key replaced under the same id) clears
+    // the cache and is tried once more, at most once every REFETCH_GAP, so bad tokens cannot make
+    // the API refetch the keys on every request.
+    Cache keys = new ConcurrentMapCache("jwks");
+    SupplierJwtDecoder cached =
+        new SupplierJwtDecoder(
+            () -> {
+              NimbusJwtDecoder decoder =
+                  signIn.jwkSetUri().isBlank()
+                      ? NimbusJwtDecoder.withIssuerLocation(signIn.issuerUri()).cache(keys).build()
+                      : NimbusJwtDecoder.withJwkSetUri(signIn.jwkSetUri())
+                          .cache(keys)
+                          // The algorithms a provider signs with; discovery reads them from the keys.
+                          .jwsAlgorithms(
+                              algs ->
+                                  algs.addAll(
+                                      List.of(
+                                          SignatureAlgorithm.RS256,
+                                          SignatureAlgorithm.RS384,
+                                          SignatureAlgorithm.RS512,
+                                          SignatureAlgorithm.PS256,
+                                          SignatureAlgorithm.PS384,
+                                          SignatureAlgorithm.PS512,
+                                          SignatureAlgorithm.ES256,
+                                          SignatureAlgorithm.ES384,
+                                          SignatureAlgorithm.ES512)))
+                          .build();
+              decoder.setJwtValidator(validator);
+              return decoder;
+            });
+    AtomicLong lastRefetch = new AtomicLong();
+    return token -> {
+      try {
+        return cached.decode(token);
+      } catch (BadJwtException e) {
+        long now = System.nanoTime();
+        long last = lastRefetch.get();
+        if (last != 0 && now - last < REFETCH_GAP.toNanos()) throw e;
+        if (!lastRefetch.compareAndSet(last, now)) throw e;
+        keys.clear();
+        return cached.decode(token);
+      }
+    };
   }
 }

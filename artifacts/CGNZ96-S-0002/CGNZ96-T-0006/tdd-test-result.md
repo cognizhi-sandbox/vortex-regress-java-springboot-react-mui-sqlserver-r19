@@ -18,5 +18,7 @@ Platform run d112e616-b7dc-4c60-a6be-1badd0798f46 at d0942996: stubs threw `Vort
 ## Green run
 Platform run e7b54a62-e562-4d07-b3b6-ee4c00c966c8 at c5bd205: all eight cases passed. Its locked acceptance run failed C-0028 (and C-0027, 29, 45 after it) because the spec reads /actuator/prometheus with no token; fixed by making that path public (see summary.md) and re-run green.
 
+Merge gate return 1: CI's locked run failed C-0027/28/29/45 through the key-rotation cascade; fixed in the app (SecurityConfig key refetch), and the whole locked file now passes these cases locally.
+
 ## Notes
 Local full gate (versions, backend tests, typecheck, lint, Vitest, Prettier, root tests, e2e) exited 0. Locked acceptance tests run locally: C-0027, 28, 29, 30, 44, 45 (api) and C-0038, 39 (browser) pass.

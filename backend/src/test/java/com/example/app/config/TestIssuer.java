@@ -32,11 +32,11 @@ public final class TestIssuer implements AutoCloseable {
   public static final String AUDIENCE = "test-api";
 
   private final WireMockServer server = new WireMockServer(options().dynamicPort());
-  private final RSAKey key = generate("test-key");
+  private volatile RSAKey key = generate("test-key");
 
   public TestIssuer() {
     server.start();
-    String jwks = new JWKSet(key.toPublicJWK()).toString();
+    publishKey();
     server.stubFor(
         get("/.well-known/openid-configuration")
             .willReturn(
@@ -47,8 +47,18 @@ public final class TestIssuer implements AutoCloseable {
                      "response_types_supported":["code"],"subject_types_supported":["public"],
                      "id_token_signing_alg_values_supported":["RS256"]}"""
                         .formatted(issuer()))));
+  }
+
+  private void publishKey() {
+    String jwks = new JWKSet(key.toPublicJWK()).toString();
     server.stubFor(get("/jwks").willReturn(okJson(jwks)));
     server.stubFor(get("/other-address/jwks").willReturn(okJson(jwks)));
+  }
+
+  /** Replaces the signing key, keeping its id (a provider restarted with a new key). */
+  public void rotateKey() {
+    key = generate("test-key");
+    publishKey();
   }
 
   /** The issuer, as its tokens name it. */

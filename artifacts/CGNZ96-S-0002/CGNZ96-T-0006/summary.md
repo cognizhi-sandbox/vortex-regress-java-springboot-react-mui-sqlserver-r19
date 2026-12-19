@@ -16,6 +16,7 @@ AC-1..22 are covered by JUnit, Vitest and the e2e spec; the 14 cases that need `
 ## Deviations and decisions
 - `/actuator/prometheus` is now public (the locked C-0028 reads it with no token); other actuator paths still need a token. This relaxes the template's rule, flagged for review.
 - Problem details carry `traceId` and the `X-Trace-Id` header (reuse of `TraceIdFilter`), not `requestId` (PLAN D2). Trigger is `AFTER INSERT, UPDATE` (D3).
+- The JWT decoder now clears its cached provider keys and retries once (at most every 200 ms) when a token fails, so a provider that returns with a new key under the same key id is trusted again (`KeyRotationTest`). CI's whole-file locked run hit this: failing GET-dependent tests (I-0003) restart the Playwright worker, which starts a stand-in provider with a new key.
 - A save answers the note as read back from the database, so the tidied note is returned.
 - No `@hookform/resolvers` (not in the stack record): a ten-line resolver over the Zod schema.
 - Theme tokens changed to match the mockups: buttons not upper-cased, helper text margin and error colour.
