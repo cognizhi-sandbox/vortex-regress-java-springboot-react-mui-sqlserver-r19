@@ -15,6 +15,8 @@ Merge-gate return 2 (CI run 929): same cause. Browser acceptance also fails 11 (
 
 Return 3 (suite v7, run reproduced locally): acceptance API 13 failed/17 passed, browser 11 failed/5 passed. One real defect found and fixed in place: D1 (C-0025, Time entry storage / Entry saved): the save response lacked the user, so a read-back did not hold user, date, hours, note and created time. Fix: `EntryView` gains `userId`, set by `TimeEntryService.save`; unit assertion added; backend `./mvnw -B -q test` exit 0; C-0025 now passes. Remaining failures are disputed, not fixed: C-0026 (test reads /v3/api-docs through the frontend origin, whose proxy forwards only /api and /actuator) and C-0035/36 (read-back needs GET /api/entries of the later Review entries capability), plus the review-entries and site-shell cases of later capabilities.
 
+Return 4 (CI run 936, job build-and-test only): the CI log was not readable here. Reproduced every build-and-test step locally on this branch with the declared `verify-full` steps (versions, backend test-compile and tests, frontend typecheck, lint, Vitest 59 passed, format, root tests 14 passed, E2E 4 passed): all exit 0. Acceptance no longer fails the job. No code change; re-pushed to start a fresh CI run. C-0025 was fixed in return 3 (D1); C-0026, C-0035/36 and C-0044 are disputed as locked-test faults.
+
 | Defect | Scenario | Rounds | Resolution |
 | --- | --- | --- | --- |
 | D1 | Time entry storage / Entry saved (C-0025) | 1 | FIXED in place: EntryView.userId |
