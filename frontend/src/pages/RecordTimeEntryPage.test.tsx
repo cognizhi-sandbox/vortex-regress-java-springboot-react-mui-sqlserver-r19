@@ -1,6 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, waitFor } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { RecordTimeEntryPage } from "./RecordTimeEntryPage";
@@ -31,16 +30,11 @@ function renderPage() {
   );
 }
 
-async function fill(date: string, hours: string, note = "") {
-  const user = userEvent.setup();
-  const dateField = screen.getByLabelText("Date");
-  await user.clear(dateField);
-  await user.type(dateField, date);
-  const hoursField = screen.getByLabelText("Hours");
-  await user.clear(hoursField);
-  await user.type(hoursField, hours);
-  if (note !== "") await user.type(screen.getByLabelText(/Note/), note);
-  await user.click(screen.getByRole("button", { name: "Save" }));
+function fill(date: string, hours: string, note = "") {
+  fireEvent.change(screen.getByLabelText("Date"), { target: { value: date } });
+  fireEvent.change(screen.getByLabelText("Hours"), { target: { value: hours } });
+  if (note !== "") fireEvent.change(screen.getByLabelText(/Note/), { target: { value: note } });
+  fireEvent.click(screen.getByRole("button", { name: "Save" }));
 }
 
 describe("RecordTimeEntryPage", () => {
@@ -50,7 +44,7 @@ describe("RecordTimeEntryPage", () => {
     const fetchSpy = vi.fn<typeof fetch>();
     vi.stubGlobal("fetch", fetchSpy);
     renderPage();
-    await fill(iso(0), "25");
+    fill(iso(0), "25");
     expect(await screen.findByText(/more than 0 and at most 24/i)).toBeDefined();
     expect(fetchSpy).not.toHaveBeenCalled();
   });
@@ -59,7 +53,7 @@ describe("RecordTimeEntryPage", () => {
     const fetchSpy = vi.fn<typeof fetch>();
     vi.stubGlobal("fetch", fetchSpy);
     renderPage();
-    await fill(iso(2), "3");
+    fill(iso(2), "3");
     expect(await screen.findByText(/can.t be in the future/i)).toBeDefined();
     expect(fetchSpy).not.toHaveBeenCalled();
   });
@@ -68,7 +62,7 @@ describe("RecordTimeEntryPage", () => {
     const fetchSpy = vi.fn<typeof fetch>();
     vi.stubGlobal("fetch", fetchSpy);
     renderPage();
-    await fill(iso(0), "1", "x".repeat(501));
+    fill(iso(0), "1", "x".repeat(501));
     expect(await screen.findByText(/at most 500 characters/i)).toBeDefined();
     expect(fetchSpy).not.toHaveBeenCalled();
   });
@@ -82,7 +76,7 @@ describe("RecordTimeEntryPage", () => {
     );
     vi.stubGlobal("fetch", fetchSpy);
     renderPage();
-    await fill(iso(0), "2.5", "work");
+    fill(iso(0), "2.5", "work");
     expect(await screen.findByText("Entry saved")).toBeDefined();
     expect(fetchSpy).toHaveBeenCalledTimes(1);
     const call = fetchSpy.mock.calls[0];
@@ -99,7 +93,7 @@ describe("RecordTimeEntryPage", () => {
       vi.fn<typeof fetch>(async () => new Response("{}", { status: 500 })),
     );
     renderPage();
-    await fill(iso(0), "1");
+    fill(iso(0), "1");
     expect(await screen.findByText(/could not be saved/i)).toBeDefined();
   });
 });
