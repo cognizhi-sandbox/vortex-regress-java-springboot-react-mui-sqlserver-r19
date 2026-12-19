@@ -63,6 +63,7 @@ class TimeEntryServiceTest {
     EntryView view = saveOne();
     assertThat(view.id()).isEqualTo(42L);
     assertThat(view.hours()).isEqualByComparingTo("2.5");
+    assertThat(view.userId()).isEqualTo("user-1");
     verify(notifications, timeout(2000)).send("user-1", "42");
   }
 }

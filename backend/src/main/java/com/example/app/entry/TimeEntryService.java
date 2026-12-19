@@ -41,6 +41,8 @@ public class TimeEntryService {
     String note =
         entries.findById(stored.getId()).map(TimeEntry::getNote).orElse(stored.getNote());
     return new EntryView(
-        stored.getId(), stored.getEntryDate(), stored.getHours(), note, stored.getCreatedAt());
+        stored.getId(),
+        userId,
+        stored.getEntryDate(), stored.getHours(), note, stored.getCreatedAt());
   }
 }
