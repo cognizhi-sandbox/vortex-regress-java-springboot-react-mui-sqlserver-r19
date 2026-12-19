@@ -10,6 +10,7 @@ import { EmptyFrame } from "./components/EmptyFrame";
 import { retryUnlessRefused, type AuthConfig } from "./lib/api";
 import { AccountPage } from "./pages/AccountPage";
 import { LandingPage } from "./pages/LandingPage";
+import { RecordTimeEntryPage } from "./pages/RecordTimeEntryPage";
 import { theme } from "./theme";
 
 const queryClient = new QueryClient({
@@ -22,6 +23,7 @@ const router = createBrowserRouter(
       element: <AppShell />,
       children: [
         { path: "/", element: <LandingPage /> },
+        { path: "/record-time-entry", element: <RecordTimeEntryPage /> },
         { path: "/account", element: <AccountPage /> },
         {
           path: "*",

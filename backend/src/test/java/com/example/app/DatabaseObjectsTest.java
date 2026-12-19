@@ -75,7 +75,8 @@ class DatabaseObjectsTest {
         other,
         new ByteArrayResource(
             ("CREATE TABLE {schema}.app_user (id bigint PRIMARY KEY, name nvarchar(200),"
-                    + " email nvarchar(320))\nGO\n")
+                    + " email nvarchar(320))\nGO\n"
+                    + "CREATE TABLE {schema}.time_entry (id bigint PRIMARY KEY, note nvarchar(500))\nGO\n")
                 .getBytes(StandardCharsets.UTF_8)),
         new ClassPathResource("db/objects.sql"));
     ThrowawayDatabase.dropSchema(dataSource, other);

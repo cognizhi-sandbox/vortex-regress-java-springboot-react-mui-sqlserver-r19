@@ -11,6 +11,16 @@ export const theme = createTheme({
   typography: tokens.typography,
   shape: tokens.shape,
   components: {
+    MuiFormHelperText: {
+      styleOverrides: {
+        root: {
+          margin: "6px 0 0",
+          fontSize: "0.75rem",
+          "&.Mui-error": { color: tokens.palette.error.dark, fontWeight: 500 },
+        },
+      },
+    },
+    MuiButton: { styleOverrides: { root: { textTransform: "none" } } },
     MuiCssBaseline: {
       styleOverrides: {
         ":focus-visible": {
