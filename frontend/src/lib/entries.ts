@@ -12,14 +12,24 @@ export const entryFormSchema = z.object({
   date: z
     .string()
     .min(1, "Enter a date.")
-    .refine((v) => v <= todayIso(), "Date can’t be in the future. Choose today or earlier."),
+    .refine((v) => v <= todayIso(), {
+      error: () =>
+        `Date can’t be in the future. Choose today (${new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}) or earlier.`,
+    }),
   hours: z
     .string()
     .refine(
       (v) => v.trim() !== "" && Number(v) > 0 && Number(v) <= 24,
       "Hours must be more than 0 and at most 24.",
     ),
-  note: z.string().max(500, "Note can be at most 500 characters."),
+  note: z.string().superRefine((v, ctx) => {
+    if (v.length > 500) {
+      ctx.addIssue({
+        code: "custom",
+        message: `Note can be at most 500 characters. Remove ${String(v.length - 500)} characters.`,
+      });
+    }
+  }),
 });
 export type EntryForm = z.infer<typeof entryFormSchema>;
 
