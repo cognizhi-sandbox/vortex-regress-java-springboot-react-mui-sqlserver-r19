@@ -10,4 +10,3 @@ playwright-report/
 vortex-replay/
 *.log
 .env
-.vortex-contracts/

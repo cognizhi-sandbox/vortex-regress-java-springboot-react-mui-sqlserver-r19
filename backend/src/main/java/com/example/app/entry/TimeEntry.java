@@ -40,34 +40,30 @@ public class TimeEntry {
   protected TimeEntry() {}
 
   public TimeEntry(String userId, LocalDate entryDate, BigDecimal hours, String note) {
-    this.userId = userId;
-    this.entryDate = entryDate;
-    this.hours = hours;
-    this.note = note;
-    this.createdAt = Instant.now();
+    throw new VortexNotImplemented();
   }
 
   public Long getId() {
-    return id;
+    throw new VortexNotImplemented();
   }
 
   public String getUserId() {
-    return userId;
+    throw new VortexNotImplemented();
   }
 
   public LocalDate getEntryDate() {
-    return entryDate;
+    throw new VortexNotImplemented();
   }
 
   public BigDecimal getHours() {
-    return hours;
+    throw new VortexNotImplemented();
   }
 
   public String getNote() {
-    return note;
+    throw new VortexNotImplemented();
   }
 
   public Instant getCreatedAt() {
-    return createdAt;
+    throw new VortexNotImplemented();
   }
 }

@@ -12,4 +12,8 @@ import java.time.LocalDate;
 public record SaveEntryRequest(
     @NotNull @PastOrPresent LocalDate date,
     @NotNull @DecimalMin(value = "0", inclusive = false) @DecimalMax("24") BigDecimal hours,
-    @Size(max = 500) String note) {}
+    @Size(max = 500) String note) {
+  public SaveEntryRequest {
+    throw new VortexNotImplemented();
+  }
+}
