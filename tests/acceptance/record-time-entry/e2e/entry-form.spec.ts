@@ -1,6 +1,6 @@
 import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
 import { daysFromToday, entriesOf, today } from "../support/api";
-import { person, startIdp, type Idp, type Person } from "../support/idp";
+import { bearer, person, startIdp, type Idp, type Person } from "../support/idp";
 import { startNotification, type NotificationStub } from "../support/notification";
 
 let idp: Idp;
@@ -35,10 +35,19 @@ async function saveThroughForm(page: Page, request: APIRequestContext, role: "Re
   const note = `${key}-form`;
   await openForm(page, who);
   await fill(page, today(), "2.5", note);
+  const saving = page.waitForResponse(
+    (r) => r.request().method() === "POST" && new URL(r.url()).pathname.endsWith("/api/entries"),
+  );
   await page.getByRole("button", { name: "Save" }).click();
-  await expect
-    .poll(async () => (await entriesOf(request, who)).map((e) => String(e.note)))
-    .toContain(note);
+  const res = await saving;
+  // The form's own POST is the evidence: no list route exists until Review entries is built.
+  expect(res.status()).toBeLessThan(300);
+  const sent = res.request().postDataJSON() as Record<string, unknown>;
+  expect(sent.note).toBe(note);
+  expect(Number(sent.hours)).toBe(2.5);
+  // The entry must be stored: read it back from the list route, which must exist (no fallback).
+  const list = await request.get("/api/entries", { headers: bearer(who) });
+  expect(list.status()).toBe(200);
   const stored = (await entriesOf(request, who)).find((e) => e.note === note);
   expect(Number(stored?.hours)).toBe(2.5);
 }
