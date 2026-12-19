@@ -10,7 +10,9 @@
 - `locked_week(week_start DATE primary key, locked_by, locked_at)`: entity plus regenerated `db/schema.sql`. Week start must be a Monday. Never deleted.
 - View `daily_totals` in `db/objects.sql`: total hours per day per user, and a second view or query across all users. Qualified with `{schema}`.
 - Stored procedure `lock_week` in `db/objects.sql`: validates Monday, inserts the row, and errors if already locked.
-- Locked-week enforcement: a trigger in `db/objects.sql` on the entries table rejects insert or update of an entry whose date falls in a locked week, for everyone including Admins; the save path maps the error to problem details. Entries read carry a `locked` flag computed against `locked_week`.
+- Locked-week enforcement, business rule: a Java service (`LockedWeekService`) holds the rule that an entry whose date falls in a locked week cannot be inserted or updated, for everyone including Admins. Controllers call this service and hold no part of the rule; the service reads `locked_week` through its repository. A plain JUnit test covers the rule with the repository mocked, so it runs without a server. The save path maps a refusal to problem details. Entries read carry a `locked` flag computed against `locked_week`.
+- Locked-week enforcement, backstop: a trigger in `db/objects.sql` on the entries table rejects insert or update of an entry whose date falls in a locked week, for everyone including Admins. It only guards against a code path that skips the service; the service is the first line and gives the user-facing error. A repository test on the throwaway database proves the trigger rejects such a write.
+- Decision record: holding the week lock as an irreversible rule (a `locked_week` row is never deleted) with a database trigger as backstop is listed under Key Decisions in ARCHITECTURE.md, with its reason and the rejected options: (a) the rule in the service only, with no database guard; (b) the rule in the trigger only, with no service rule; (c) a deletable or reversible lock that an Admin can lift.
 
 ## Interfaces
 
