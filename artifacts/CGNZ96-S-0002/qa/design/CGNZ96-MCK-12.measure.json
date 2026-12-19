@@ -1,0 +1,336 @@
+{
+  "key": "CGNZ96-MCK-12",
+  "mockup": "artifacts/CGNZ96-S-0002/design/mockup-record-time-entry-validation-errors-mobi.html",
+  "url": "http://localhost:5181/record-time-entry",
+  "width": 390,
+  "at": "2026-12-19T21:14:25.800Z",
+  "pixelDifference": 0.1487,
+  "pageHeights": {
+    "mockup": 1005,
+    "built": 1164
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "Arial": "loaded",
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "builtNotLoaded": [
+      "ui-monospace"
+    ]
+  },
+  "differences": [
+    {
+      "kind": "style",
+      "text": "Open navigation",
+      "prop": "font",
+      "mockup": "system-ui",
+      "built": "Arial"
+    },
+    {
+      "kind": "style",
+      "text": "Open navigation",
+      "prop": "size",
+      "mockup": "14px",
+      "built": "24px"
+    },
+    {
+      "kind": "style",
+      "text": "Open navigation",
+      "prop": "color",
+      "mockup": "rgb(28, 36, 48)",
+      "built": "rgba(0, 0, 0, 0.54)"
+    },
+    {
+      "kind": "style",
+      "text": "Open navigation",
+      "prop": "box",
+      "mockup": "48x48",
+      "built": "40x40"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "box",
+      "mockup": "127x32",
+      "built": "87x24"
+    },
+    {
+      "kind": "missing",
+      "text": "DW",
+      "mockup": "span at 342,12"
+    },
+    {
+      "kind": "missing",
+      "text": "Home",
+      "mockup": "a at 16,72"
+    },
+    {
+      "kind": "style",
+      "text": "Record time entry",
+      "prop": "box",
+      "mockup": "358x29",
+      "built": "335x26"
+    },
+    {
+      "kind": "style",
+      "text": "Record time entry",
+      "prop": "position",
+      "mockup": "16,104",
+      "built": "16,80"
+    },
+    {
+      "kind": "style",
+      "text": "Log the hours you worked on a date, with a short note.",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "Log the hours you worked on a date, with a short note.",
+      "prop": "box",
+      "mockup": "358x21",
+      "built": "335x20"
+    },
+    {
+      "kind": "style",
+      "text": "Log the hours you worked on a date, with a short note.",
+      "prop": "position",
+      "mockup": "16,137",
+      "built": "16,110"
+    },
+    {
+      "kind": "style",
+      "text": "Fix 3 things before saving",
+      "prop": "position",
+      "mockup": "65,187",
+      "built": "66,168"
+    },
+    {
+      "kind": "style",
+      "text": "Date can’t be in the future",
+      "prop": "position",
+      "mockup": "83,214",
+      "built": "84,194"
+    },
+    {
+      "kind": "style",
+      "text": "Hours must be more than 0 and at most 24",
+      "prop": "position",
+      "mockup": "83,235",
+      "built": "84,214"
+    },
+    {
+      "kind": "style",
+      "text": "Note is over 500 characters",
+      "prop": "position",
+      "mockup": "83,256",
+      "built": "84,234"
+    },
+    {
+      "kind": "style",
+      "text": "Nothing has been saved.",
+      "prop": "position",
+      "mockup": "65,281",
+      "built": "66,259"
+    },
+    {
+      "kind": "style",
+      "text": "Date",
+      "prop": "position",
+      "mockup": "16,331",
+      "built": "16,313"
+    },
+    {
+      "kind": "style",
+      "text": "2026-12-21",
+      "prop": "box",
+      "mockup": "304x46",
+      "built": "316x40"
+    },
+    {
+      "kind": "style",
+      "text": "2026-12-21",
+      "prop": "position",
+      "mockup": "57,357",
+      "built": "58,337"
+    },
+    {
+      "kind": "style",
+      "text": "Date can’t be in the future. Choose today (19 Dec 2026) or earlier.",
+      "prop": "position",
+      "mockup": "38,410",
+      "built": "38,383"
+    },
+    {
+      "kind": "style",
+      "text": "Hours",
+      "prop": "position",
+      "mockup": "16,466",
+      "built": "16,443"
+    },
+    {
+      "kind": "style",
+      "text": "25",
+      "prop": "box",
+      "mockup": "292x46",
+      "built": "297x40"
+    },
+    {
+      "kind": "style",
+      "text": "25",
+      "prop": "position",
+      "mockup": "29,493",
+      "built": "16,467"
+    },
+    {
+      "kind": "style",
+      "text": "Hours must be more than 0 and at most 24.",
+      "prop": "position",
+      "mockup": "38,546",
+      "built": "38,513"
+    },
+    {
+      "kind": "style",
+      "text": "Note (optional)",
+      "prop": "position",
+      "mockup": "16,584",
+      "built": "16,552"
+    },
+    {
+      "kind": "style",
+      "text": "(optional)",
+      "prop": "position",
+      "mockup": "47,585",
+      "built": "44,553"
+    },
+    {
+      "kind": "style",
+      "text": "Note can be at most 500 characters. Remove 12 characters.",
+      "prop": "box",
+      "mockup": "321x18",
+      "built": "269x40"
+    },
+    {
+      "kind": "style",
+      "text": "Note can be at most 500 characters. Remove 12 characters.",
+      "prop": "position",
+      "mockup": "38,749",
+      "built": "38,891"
+    },
+    {
+      "kind": "style",
+      "text": "512 / 500",
+      "prop": "weight",
+      "mockup": "600",
+      "built": "500"
+    },
+    {
+      "kind": "style",
+      "text": "512 / 500",
+      "prop": "box",
+      "mockup": "65x18",
+      "built": "55x40"
+    },
+    {
+      "kind": "style",
+      "text": "512 / 500",
+      "prop": "position",
+      "mockup": "309,773",
+      "built": "319,891"
+    },
+    {
+      "kind": "style",
+      "text": "What you can record",
+      "prop": "position",
+      "mockup": "33,824",
+      "built": "33,1056"
+    },
+    {
+      "kind": "missing",
+      "text": "Signed in with Microsoft",
+      "mockup": "span at 248,973"
+    },
+    {
+      "kind": "missing",
+      "text": "Close navigation",
+      "mockup": "button at -60,14"
+    },
+    {
+      "kind": "missing",
+      "text": "Workspace",
+      "mockup": "div at -284,68"
+    },
+    {
+      "kind": "missing",
+      "text": "Review entries",
+      "mockup": "a at -284,200"
+    },
+    {
+      "kind": "style",
+      "text": "Account",
+      "prop": "weight",
+      "mockup": "500",
+      "built": "600"
+    },
+    {
+      "kind": "style",
+      "text": "Account",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "Account",
+      "prop": "box",
+      "mockup": "272x48",
+      "built": "64x37"
+    },
+    {
+      "kind": "style",
+      "text": "Account",
+      "prop": "position",
+      "mockup": "-284,784",
+      "built": "243,9"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "weight",
+      "mockup": "500",
+      "built": "600"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(30, 90, 168)"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "box",
+      "mockup": "272x48",
+      "built": "66x37"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "position",
+      "mockup": "-284,834",
+      "built": "316,9"
+    },
+    {
+      "kind": "extra",
+      "text": "Need help? Contact your administrator",
+      "built": "span at 172,1132"
+    }
+  ]
+}
