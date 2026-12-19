@@ -41,44 +41,9 @@ const isProblem = async (res: import("@playwright/test").APIResponse) => {
   expect(typeof body.status === "number" || typeof body.title === "string").toBe(true);
 };
 
-// case: CGNZ96-C-0025@v1
-test("[CGNZ96-C-0025] a saved entry holds user, date, hours, note and created time", async ({
-  request,
-}) => {
-  const user = person("Reader");
-  const note = tag("c25");
-  const res = await save(request, user, { date: "2026-12-01", hours: 3.5, note });
-  expect(res.status()).toBeLessThan(300);
-  const stored = (await entriesOf(request, user)).find((e) => noteOf(e) === note);
-  expect(stored).toBeDefined();
-  expect(dateOf(stored as Json)).toBe("2026-12-01");
-  expect(Number((stored as Json).hours)).toBe(3.5);
-  const json = JSON.stringify(stored);
-  expect(json).toContain(user.sub);
-  const created = Object.entries(stored as Json).find(([k]) => /creat/i.test(k));
-  expect(created, "a created-time field").toBeDefined();
-  expect(Number.isNaN(Date.parse(String(created?.[1])))).toBe(false);
-});
-
-// case: CGNZ96-C-0026@v1
-test("[CGNZ96-C-0026] no endpoint deletes an entry", async ({ request }) => {
-  const user = person("Admin");
-  const note = tag("c26");
-  expect((await save(request, user, { note })).status()).toBeLessThan(300);
-  const docs = await (await request.get("/v3/api-docs")).json();
-  const methods: string[] = [];
-  for (const [path, item] of Object.entries<Json>(docs.paths ?? {})) {
-    for (const m of Object.keys(item)) methods.push(`${m.toLowerCase()} ${path}`);
-  }
-  expect(methods.some((m) => m.startsWith("post ") && m.includes("/entries"))).toBe(true);
-  expect(methods.filter((m) => m.startsWith("delete "))).toEqual([]);
-  for (const url of ["/api/entries", "/api/entries/1"]) {
-    const res = await request.delete(url, { headers: bearer(user) });
-    expect([404, 405]).toContain(res.status());
-  }
-  expect((await entriesOf(request, user)).some((e) => noteOf(e) === note)).toBe(true);
-});
-
+// These cases need no read-back through GET /api/entries. They run first, so a failing
+// read-back case cannot restart the worker (and rotate the stand-in IdP key the application
+// cached) before they run.
 // case: CGNZ96-C-0027@v1
 test("[CGNZ96-C-0027] a save answers within one second", async ({ request }) => {
   const user = person("Reader");
@@ -116,6 +81,121 @@ test("[CGNZ96-C-0030] health reports UP", async ({ request }) => {
   const res = await request.get("/actuator/health");
   expect(res.status()).toBe(200);
   expect((await res.json()).status).toBe("UP");
+});
+
+// A row written straight into the database, outside the application: a small Java program (run
+// with the JDBC driver from the Maven repository) finds this application's time_entry table in
+// the throwaway database named by DATABASE_URL, fills each required column and reads the note back.
+const DIRECT_INSERT = `
+import java.sql.*;
+import java.util.*;
+public class DirectInsert {
+  public static void main(String[] a) throws Exception {
+    String tag = a[0];
+    try (Connection c = DriverManager.getConnection(System.getenv("DATABASE_URL"),
+        System.getenv("DATABASE_USER"), System.getenv("DATABASE_PASSWORD"))) {
+      String schema;
+      try (Statement s = c.createStatement(); ResultSet r = s.executeQuery(
+          "SELECT TOP 1 s.name FROM sys.tables t JOIN sys.schemas s ON s.schema_id = t.schema_id "
+          + "WHERE t.name = 'time_entry' ORDER BY t.create_date DESC")) {
+        if (!r.next()) throw new IllegalStateException("no time_entry table");
+        schema = r.getString(1);
+      }
+      List<String> names = new ArrayList<>(); List<String> values = new ArrayList<>();
+      try (PreparedStatement p = c.prepareStatement("SELECT c.name, ty.name, c.is_nullable, c.is_identity, c.is_computed "
+          + "FROM sys.columns c JOIN sys.types ty ON ty.user_type_id = c.user_type_id "
+          + "WHERE c.object_id = OBJECT_ID(?)")) {
+        p.setString(1, "[" + schema + "].[time_entry]");
+        try (ResultSet r = p.executeQuery()) {
+          while (r.next()) {
+            String n = r.getString(1), ty = r.getString(2);
+            boolean nullable = r.getBoolean(3);
+            if (r.getBoolean(4) || r.getBoolean(5) || ty.equals("timestamp")) continue;
+            String v;
+            if (n.toLowerCase().contains("note")) v = "'  " + tag + "   b  '";
+            else if (nullable) continue;
+            else if (ty.equals("date")) v = "CAST(GETDATE() AS date)";
+            else if (ty.startsWith("datetime")) v = "SYSUTCDATETIME()";
+            else if (ty.equals("uniqueidentifier")) v = "NEWID()";
+            else if (ty.matches("decimal|numeric|float|real|int|bigint|smallint|tinyint")) v = "1";
+            else v = "'direct-insert'";
+            names.add("[" + n + "]"); values.add(v);
+          }
+        }
+      }
+      try (Statement s = c.createStatement()) {
+        s.executeUpdate("INSERT INTO [" + schema + "].[time_entry] (" + String.join(",", names)
+            + ") VALUES (" + String.join(",", values) + ")");
+      }
+      try (Statement s = c.createStatement(); ResultSet r = s.executeQuery(
+          "SELECT note FROM [" + schema + "].[time_entry] WHERE note LIKE '%" + tag + "%'")) {
+        r.next();
+        System.out.println("NOTE=[" + r.getString(1) + "]");
+      }
+    }
+  }
+}`;
+
+// case: CGNZ96-C-0044@v1
+test("[CGNZ96-C-0044] a row inserted directly in the database has its note tidied", async () => {
+  const t = tag("c44");
+  const dir = mkdtempSync(join(tmpdir(), "direct-insert-"));
+  const src = join(dir, "DirectInsert.java");
+  writeFileSync(src, DIRECT_INSERT);
+  const jar = join(
+    process.env.M2_REPO ?? join(homedir(), ".m2/repository"),
+    "com/microsoft/sqlserver/mssql-jdbc/13.6.2.jre11/mssql-jdbc-13.6.2.jre11.jar",
+  );
+  const out = execFileSync("java", ["-cp", jar, src, t], { encoding: "utf8" });
+  expect(out).toContain(`NOTE=[${t} b]`);
+});
+
+// case: CGNZ96-C-0045@v1
+test("[CGNZ96-C-0045] one POST /v1/notifications request is made when an entry is saved", async ({
+  request,
+}) => {
+  const user = person("Reader");
+  expect((await save(request, user, { note: tag("c45") })).status()).toBeLessThan(300);
+  await expect.poll(() => notification.requests.length).toBeGreaterThanOrEqual(1);
+  expect(notification.requests).toEqual(["POST /v1/notifications"]);
+});
+
+// case: CGNZ96-C-0025@v1
+test("[CGNZ96-C-0025] a saved entry holds user, date, hours, note and created time", async ({
+  request,
+}) => {
+  const user = person("Reader");
+  const note = tag("c25");
+  const res = await save(request, user, { date: "2026-12-01", hours: 3.5, note });
+  expect(res.status()).toBeLessThan(300);
+  const stored = (await entriesOf(request, user)).find((e) => noteOf(e) === note);
+  expect(stored).toBeDefined();
+  expect(dateOf(stored as Json)).toBe("2026-12-01");
+  expect(Number((stored as Json).hours)).toBe(3.5);
+  const json = JSON.stringify(stored);
+  expect(json).toContain(user.sub);
+  const created = Object.entries(stored as Json).find(([k]) => /creat/i.test(k));
+  expect(created, "a created-time field").toBeDefined();
+  expect(Number.isNaN(Date.parse(String(created?.[1])))).toBe(false);
+});
+
+// case: CGNZ96-C-0026@v1
+test("[CGNZ96-C-0026] no endpoint deletes an entry", async ({ request }) => {
+  const user = person("Admin");
+  const note = tag("c26");
+  expect((await save(request, user, { note })).status()).toBeLessThan(300);
+  const docs = await (await request.get("/v3/api-docs")).json();
+  const methods: string[] = [];
+  for (const [path, item] of Object.entries<Json>(docs.paths ?? {})) {
+    for (const m of Object.keys(item)) methods.push(`${m.toLowerCase()} ${path}`);
+  }
+  expect(methods.some((m) => m.startsWith("post ") && m.includes("/entries"))).toBe(true);
+  expect(methods.filter((m) => m.startsWith("delete "))).toEqual([]);
+  for (const url of ["/api/entries", "/api/entries/1"]) {
+    const res = await request.delete(url, { headers: bearer(user) });
+    expect([404, 405]).toContain(res.status());
+  }
+  expect((await entriesOf(request, user)).some((e) => noteOf(e) === note)).toBe(true);
 });
 
 // case: CGNZ96-C-0031@v1
@@ -203,83 +283,6 @@ test("[CGNZ96-C-0043] spaces in a note are tidied on save", async ({ request }) 
   const notes = (await entriesOf(request, user)).map(noteOf);
   expect(notes).toContain(`${t} b`);
   expect(notes).not.toContain(`  ${t}   b  `);
-});
-
-// A row written straight into the database, outside the application: a small Java program (run
-// with the JDBC driver from the Maven repository) finds this application's time_entry table in
-// the throwaway database named by DATABASE_URL, fills each required column and reads the note back.
-const DIRECT_INSERT = `
-import java.sql.*;
-import java.util.*;
-public class DirectInsert {
-  public static void main(String[] a) throws Exception {
-    String tag = a[0];
-    try (Connection c = DriverManager.getConnection(System.getenv("DATABASE_URL"),
-        System.getenv("DATABASE_USER"), System.getenv("DATABASE_PASSWORD"))) {
-      String schema;
-      try (Statement s = c.createStatement(); ResultSet r = s.executeQuery(
-          "SELECT TOP 1 s.name FROM sys.tables t JOIN sys.schemas s ON s.schema_id = t.schema_id "
-          + "WHERE t.name = 'time_entry' ORDER BY t.create_date DESC")) {
-        if (!r.next()) throw new IllegalStateException("no time_entry table");
-        schema = r.getString(1);
-      }
-      List<String> names = new ArrayList<>(); List<String> values = new ArrayList<>();
-      try (PreparedStatement p = c.prepareStatement("SELECT c.name, ty.name, c.is_nullable, c.is_identity, c.is_computed "
-          + "FROM sys.columns c JOIN sys.types ty ON ty.user_type_id = c.user_type_id "
-          + "WHERE c.object_id = OBJECT_ID(?)")) {
-        p.setString(1, "[" + schema + "].[time_entry]");
-        try (ResultSet r = p.executeQuery()) {
-          while (r.next()) {
-            String n = r.getString(1), ty = r.getString(2);
-            boolean nullable = r.getBoolean(3);
-            if (r.getBoolean(4) || r.getBoolean(5) || ty.equals("timestamp")) continue;
-            String v;
-            if (n.toLowerCase().contains("note")) v = "'  " + tag + "   b  '";
-            else if (nullable) continue;
-            else if (ty.equals("date")) v = "CAST(GETDATE() AS date)";
-            else if (ty.startsWith("datetime")) v = "SYSUTCDATETIME()";
-            else if (ty.equals("uniqueidentifier")) v = "NEWID()";
-            else if (ty.matches("decimal|numeric|float|real|int|bigint|smallint|tinyint")) v = "1";
-            else v = "'direct-insert'";
-            names.add("[" + n + "]"); values.add(v);
-          }
-        }
-      }
-      try (Statement s = c.createStatement()) {
-        s.executeUpdate("INSERT INTO [" + schema + "].[time_entry] (" + String.join(",", names)
-            + ") VALUES (" + String.join(",", values) + ")");
-      }
-      try (Statement s = c.createStatement(); ResultSet r = s.executeQuery(
-          "SELECT note FROM [" + schema + "].[time_entry] WHERE note LIKE '%" + tag + "%'")) {
-        r.next();
-        System.out.println("NOTE=[" + r.getString(1) + "]");
-      }
-    }
-  }
-}`;
-
-// case: CGNZ96-C-0044@v1
-test("[CGNZ96-C-0044] a row inserted directly in the database has its note tidied", async () => {
-  const t = tag("c44");
-  const dir = mkdtempSync(join(tmpdir(), "direct-insert-"));
-  const src = join(dir, "DirectInsert.java");
-  writeFileSync(src, DIRECT_INSERT);
-  const jar = join(
-    process.env.M2_REPO ?? join(homedir(), ".m2/repository"),
-    "com/microsoft/sqlserver/mssql-jdbc/13.6.2.jre11/mssql-jdbc-13.6.2.jre11.jar",
-  );
-  const out = execFileSync("java", ["-cp", jar, src, t], { encoding: "utf8" });
-  expect(out).toContain(`NOTE=[${t} b]`);
-});
-
-// case: CGNZ96-C-0045@v1
-test("[CGNZ96-C-0045] one POST /v1/notifications request is made when an entry is saved", async ({
-  request,
-}) => {
-  const user = person("Reader");
-  expect((await save(request, user, { note: tag("c45") })).status()).toBeLessThan(300);
-  await expect.poll(() => notification.requests.length).toBeGreaterThanOrEqual(1);
-  expect(notification.requests).toEqual(["POST /v1/notifications"]);
 });
 
 // case: CGNZ96-C-0046@v1
