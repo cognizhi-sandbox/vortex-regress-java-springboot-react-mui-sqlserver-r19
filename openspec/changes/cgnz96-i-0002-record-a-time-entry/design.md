@@ -10,7 +10,7 @@ Table `time_entry`: id, user (subject from the token), entry_date, hours (decima
 ## Interfaces
 
 - notification.v1 `POST /v1/notifications` through a `RestClient` client reading `VORTEX_INTERFACE_URL_NOTIFICATION_V1`, with a short timeout and no unsafe retry. The call happens after the save; failures are caught, logged, and do not change the response.
-- Errors use RFC 9457 problem details.
+- Errors use RFC 9457 problem details, one shape for every error response. Each problem details body carries the request identifier, the same one that is in the log lines and the outgoing calls for that request, so support can find the log line. No stack trace or internal name reaches the client.
 
 ## Observability and performance
 
