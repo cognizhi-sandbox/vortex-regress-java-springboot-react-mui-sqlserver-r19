@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
@@ -136,17 +136,34 @@ public class DirectInsert {
   }
 }`;
 
+// The JDBC driver's jar: from the Maven repository the runner names (M2_REPO, maven.repo.local in
+// MAVEN_OPTS) or the default one; failing that, from the backend's own resolved classpath, which
+// Maven answers wherever it keeps its repository.
+const JDBC_JAR = "com/microsoft/sqlserver/mssql-jdbc/13.6.2.jre11/mssql-jdbc-13.6.2.jre11.jar";
+function jdbcJar(workDir: string): string {
+  const local = /-Dmaven\.repo\.local=(\S+)/.exec(process.env.MAVEN_OPTS ?? "")?.[1];
+  for (const repo of [process.env.M2_REPO, local, join(homedir(), ".m2/repository")]) {
+    if (repo && existsSync(join(repo, JDBC_JAR))) return join(repo, JDBC_JAR);
+  }
+  const file = join(workDir, "classpath.txt");
+  execFileSync("./mvnw", ["-B", "-q", "dependency:build-classpath", `-Dmdep.outputFile=${file}`], {
+    cwd: join(process.cwd(), "backend"),
+    stdio: "ignore",
+  });
+  const found = readFileSync(file, "utf8")
+    .split(":")
+    .find((p) => p.includes("mssql-jdbc"));
+  if (!found) throw new Error("the SQL Server JDBC driver is not on the backend's classpath");
+  return found;
+}
+
 // case: CGNZ96-C-0044@v1
 test("[CGNZ96-C-0044] a row inserted directly in the database has its note tidied", async () => {
   const t = tag("c44");
   const dir = mkdtempSync(join(tmpdir(), "direct-insert-"));
   const src = join(dir, "DirectInsert.java");
   writeFileSync(src, DIRECT_INSERT);
-  const jar = join(
-    process.env.M2_REPO ?? join(homedir(), ".m2/repository"),
-    "com/microsoft/sqlserver/mssql-jdbc/13.6.2.jre11/mssql-jdbc-13.6.2.jre11.jar",
-  );
-  const out = execFileSync("java", ["-cp", jar, src, t], { encoding: "utf8" });
+  const out = execFileSync("java", ["-cp", jdbcJar(dir), src, t], { encoding: "utf8" });
   expect(out).toContain(`NOTE=[${t} b]`);
 });
 
