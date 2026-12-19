@@ -26,10 +26,10 @@
 ## Rules this capability touches
 
 - ACC-001/ACC-002: all endpoints need sign-in; Admin-only checks by `@PreAuthorize` on the server.
-- ACC-003: locking writes an audit record (who, what, when) in `locked_week`.
-- API-104: the entries list takes a page and a page size with a maximum.
+- ACC-003/SEC-112: every change to a time entry (INSERT, UPDATE and DELETE) and every week lock or unlock writes an audit record of who, what and when. The record is written only by triggers on the `time_entry` and `locked_week` tables, so no code path can skip it and the application never writes audit rows itself (one writer, no duplicates). The signed-in user reaches the trigger through `SESSION_CONTEXT` (`sp_set_session_context 'user_id'`), set by the application on each connection before it changes data; a change with no user set is refused by the trigger. The rows go to an append-only `audit_log` table (who, what, old and new values, when). The application's database account has INSERT and SELECT on `audit_log` only, with UPDATE and DELETE denied, and it does not own the schema (SEC-117). The triggers are in `db/objects.sql`. The store is networked SQL Server, not embedded, so no second copy to the platform log stream is needed.
+- API-104/PERF-005: the entries list takes a page and a page size. The maximum page size is 100, the default is 20, and a request above 100 is refused with a 400 problem details response.
 - API-103: errors are problem details with the request identifier.
-- API-106/ARC-105/AVL-002: the Holidays client sets its timeout and error mapping in one place; no retry beyond a safe GET.
+- API-106/ARC-105/AVL-002/AVL-003: the Holidays client (`GET /api/v3/PublicHolidays/{year}/{countryCode}`, safe to repeat) sets its timeout, retry rule and error mapping in one place, the client class. The timeout is 5 s for each attempt. It makes at most 3 attempts in all (2 retries), only on a connection error, a timeout or a 5xx answer, and waits with exponential backoff (base 200 ms, doubled each time) with full random jitter before each retry. Any other answer is mapped to one error and not retried. No other outside call is retried.
 - DATA-102: schema changes are versioned in `schema.sql`/`objects.sql`.
 - A11Y-001: table and chart have accessible names and a text alternative.
 
