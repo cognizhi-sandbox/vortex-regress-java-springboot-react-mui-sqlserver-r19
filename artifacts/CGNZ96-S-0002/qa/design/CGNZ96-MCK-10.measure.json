@@ -1,0 +1,259 @@
+{
+  "key": "CGNZ96-MCK-10",
+  "mockup": "artifacts/CGNZ96-S-0002/design/mockup-record-time-entry-empty-form-mobile.html",
+  "url": "http://localhost:5181/record-time-entry",
+  "width": 390,
+  "at": "2026-12-19T21:14:21.384Z",
+  "pixelDifference": 0.164,
+  "pageHeights": {
+    "mockup": 900,
+    "built": 900
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "Arial": "loaded",
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "builtNotLoaded": [
+      "ui-monospace"
+    ]
+  },
+  "differences": [
+    {
+      "kind": "style",
+      "text": "Open navigation",
+      "prop": "font",
+      "mockup": "system-ui",
+      "built": "Arial"
+    },
+    {
+      "kind": "style",
+      "text": "Open navigation",
+      "prop": "size",
+      "mockup": "14px",
+      "built": "24px"
+    },
+    {
+      "kind": "style",
+      "text": "Open navigation",
+      "prop": "color",
+      "mockup": "rgb(28, 36, 48)",
+      "built": "rgba(0, 0, 0, 0.54)"
+    },
+    {
+      "kind": "style",
+      "text": "Open navigation",
+      "prop": "box",
+      "mockup": "48x48",
+      "built": "40x40"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "box",
+      "mockup": "127x32",
+      "built": "87x24"
+    },
+    {
+      "kind": "missing",
+      "text": "DW",
+      "mockup": "span at 342,12"
+    },
+    {
+      "kind": "missing",
+      "text": "Home",
+      "mockup": "a at 16,72"
+    },
+    {
+      "kind": "style",
+      "text": "Record time entry",
+      "prop": "box",
+      "mockup": "358x29",
+      "built": "335x26"
+    },
+    {
+      "kind": "style",
+      "text": "Record time entry",
+      "prop": "position",
+      "mockup": "16,104",
+      "built": "16,80"
+    },
+    {
+      "kind": "style",
+      "text": "Log the hours you worked on a date, with a short note.",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "Log the hours you worked on a date, with a short note.",
+      "prop": "box",
+      "mockup": "358x21",
+      "built": "335x20"
+    },
+    {
+      "kind": "style",
+      "text": "Log the hours you worked on a date, with a short note.",
+      "prop": "position",
+      "mockup": "16,137",
+      "built": "16,110"
+    },
+    {
+      "kind": "style",
+      "text": "Date",
+      "prop": "position",
+      "mockup": "16,174",
+      "built": "16,154"
+    },
+    {
+      "kind": "style",
+      "text": "Today or earlier",
+      "prop": "position",
+      "mockup": "16,253",
+      "built": "16,224"
+    },
+    {
+      "kind": "style",
+      "text": "Hours",
+      "prop": "position",
+      "mockup": "16,291",
+      "built": "16,264"
+    },
+    {
+      "kind": "style",
+      "text": "More than 0, up to 24",
+      "prop": "position",
+      "mockup": "16,371",
+      "built": "16,334"
+    },
+    {
+      "kind": "style",
+      "text": "Note (optional)",
+      "prop": "position",
+      "mockup": "16,409",
+      "built": "16,374"
+    },
+    {
+      "kind": "style",
+      "text": "(optional)",
+      "prop": "position",
+      "mockup": "47,410",
+      "built": "44,375"
+    },
+    {
+      "kind": "style",
+      "text": "A few words on what you worked on.",
+      "prop": "position",
+      "mockup": "16,574",
+      "built": "16,552"
+    },
+    {
+      "kind": "style",
+      "text": "0 / 500",
+      "prop": "position",
+      "mockup": "332,574",
+      "built": "332,552"
+    },
+    {
+      "kind": "style",
+      "text": "What you can record",
+      "prop": "position",
+      "mockup": "33,625",
+      "built": "33,696"
+    },
+    {
+      "kind": "style",
+      "text": "Save",
+      "prop": "position",
+      "mockup": "16,793",
+      "built": "16,599"
+    },
+    {
+      "kind": "missing",
+      "text": "Signed in with Microsoft",
+      "mockup": "span at 248,868"
+    },
+    {
+      "kind": "missing",
+      "text": "Close navigation",
+      "mockup": "button at -60,14"
+    },
+    {
+      "kind": "missing",
+      "text": "Workspace",
+      "mockup": "div at -284,68"
+    },
+    {
+      "kind": "missing",
+      "text": "Review entries",
+      "mockup": "a at -284,200"
+    },
+    {
+      "kind": "style",
+      "text": "Account",
+      "prop": "weight",
+      "mockup": "500",
+      "built": "600"
+    },
+    {
+      "kind": "style",
+      "text": "Account",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "Account",
+      "prop": "box",
+      "mockup": "272x48",
+      "built": "64x37"
+    },
+    {
+      "kind": "style",
+      "text": "Account",
+      "prop": "position",
+      "mockup": "-284,784",
+      "built": "243,9"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "weight",
+      "mockup": "500",
+      "built": "600"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(30, 90, 168)"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "box",
+      "mockup": "272x48",
+      "built": "66x37"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "position",
+      "mockup": "-284,834",
+      "built": "316,9"
+    },
+    {
+      "kind": "extra",
+      "text": "Need help? Contact your administrator",
+      "built": "span at 172,868"
+    }
+  ]
+}
