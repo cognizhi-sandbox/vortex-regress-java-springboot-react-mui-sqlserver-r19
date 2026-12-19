@@ -9,7 +9,7 @@
 | UI components            | MUI, MUI X Data Grid and Charts                                                                                                                                                                                                               |
 | Backend framework        | Spring Boot 4 (Spring MVC, embedded Tomcat), Jakarta Bean Validation (Hibernate Validator)                                                                                                                                                    |
 | Data access              | Spring Data JPA with Hibernate ORM and HikariCP                                                                                                                                                                                               |
-| Database                 | PostgreSQL 16 or SQL Server 2022 (the `database` option)                                                                                                                                                                                      |
+| Database                 | SQL Server 2022                                                                                                                                                                                                                               |
 | Identity and security    | Sign-in with an OpenID Connect provider (Microsoft Entra ID preset): oidc-client-ts and react-oidc-context in the browser (authorization code with PKCE), Spring Security as an OAuth 2.0 resource server checking issuer, audience and roles |
 | Integration and services | REST and JSON; the OpenAPI 3.1 contract from springdoc-openapi; Spring's RestClient for outside services                                                                                                                                      |
 | Build and packaging      | Maven (wrapper), npm, Vite, Oxlint, a Docker image                                                                                                                                                                                            |
@@ -38,6 +38,31 @@ Outside services: a client per interface with Spring's `RestClient`, its address
 reads `VORTEX_INTERFACE_URL_<KEY>` first (`ExampleServiceClient`). Where Vortex runs the product it
 gives that address: a stub following the contract in a preview, the live system through a gateway
 that holds the key in staging.
+
+## Data model
+
+`time_entry` (`entry` package): id, user (the token subject), entry date, hours (decimal), note
+(nullable, 500 characters), created time. Several rows per user and date; no unique key, no daily
+total limit; rows are kept indefinitely and no API deletes one. A trigger in `db/objects.sql` trims
+the note and collapses runs of spaces on every insert or update. See `design.md` of change
+`cgnz96-i-0002-record-a-time-entry`.
+
+## Integration points
+
+- Notification (`notification.v1`, `POST /v1/notifications`): called by `NotificationClient` after
+  an entry commits; a failure is logged and never changes the response.
+- Holidays (`holidays.v3`): consumed by the review capability.
+
+## Key Decisions
+
+- The database tidies the note (trigger), not the application. Every way of saving stores the same
+  note. Authored in change `cgnz96-i-0002-record-a-time-entry`, `design.md` §Data.
+- A call to an outside system that follows a save runs after the commit and never fails the save;
+  its timeout is set in that system's one client. Authored in change
+  `cgnz96-i-0002-record-a-time-entry`, `design.md` §Observability and performance.
+- Request tracing uses the existing `TraceIdFilter` (`trace.id`, `X-Trace-Id`); no second
+  request-id mechanism is added. Authored in change `cgnz96-i-0002-record-a-time-entry`, planning
+  note D2.
 
 ## Deployment
 
