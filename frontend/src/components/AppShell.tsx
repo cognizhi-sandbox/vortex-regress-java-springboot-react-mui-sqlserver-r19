@@ -33,30 +33,52 @@ const navItems = [{ label: "Home", to: "/" }, ...primaryAreas];
 
 function NavList({ onNavigate }: { onNavigate?: () => void }) {
   return (
-    <Box component="nav" aria-label="Primary" sx={{ p: 1.5 }}>
-      <List disablePadding>
-        {navItems.map((item) => (
-          <ListItemButton
-            key={item.to}
-            component={NavLink}
-            to={item.to}
-            end={item.to === "/"}
-            onClick={onNavigate}
-            sx={{
-              borderRadius: 1,
-              mb: 0.25,
-              color: "text.secondary",
-              "&.active": {
-                bgcolor: "primary.main",
-                color: "primary.contrastText",
-                "&:hover": { bgcolor: "primary.dark" },
-              },
-            }}
-          >
-            <ListItemText primary={item.label} slotProps={{ primary: { sx: { fontWeight: 500 } } }} />
-          </ListItemButton>
-        ))}
-      </List>
+    <Box sx={{ p: 1.5 }}>
+      <Typography
+        component={Link}
+        to="/"
+        onClick={onNavigate}
+        sx={{
+          display: "block",
+          px: 1,
+          pt: 0.5,
+          pb: 2.5,
+          fontWeight: 700,
+          color: "text.primary",
+          textDecoration: "none",
+        }}
+      >
+        Time entries
+      </Typography>
+      <Box component="nav" aria-label="Primary">
+        <List disablePadding>
+          {navItems.map((item) => (
+            <ListItemButton
+              key={item.to}
+              component={NavLink}
+              to={item.to}
+              end={item.to === "/"}
+              onClick={onNavigate}
+              sx={{
+                borderRadius: 1,
+                height: 40,
+                mb: 0.25,
+                color: "text.secondary",
+                "&.active": {
+                  bgcolor: "primary.main",
+                  color: "primary.contrastText",
+                  "&:hover": { bgcolor: "primary.dark" },
+                },
+              }}
+            >
+              <ListItemText
+                primary={item.label}
+                slotProps={{ primary: { sx: { fontWeight: 500, fontSize: "0.875rem" } } }}
+              />
+            </ListItemButton>
+          ))}
+        </List>
+      </Box>
     </Box>
   );
 }
@@ -113,19 +135,31 @@ export function AppShell() {
           <Typography
             component={Link}
             to="/"
-            sx={{ fontWeight: 700, color: "text.primary", textDecoration: "none" }}
+            sx={{
+              display: { md: "none" },
+              fontWeight: 700,
+              color: "text.primary",
+              textDecoration: "none",
+            }}
           >
             Time entries
           </Typography>
           <Box sx={{ ml: "auto", display: "flex", alignItems: "center", gap: 1 }}>
-            <Button component={NavLink} to="/account" color="inherit">
+            <Button
+              component={NavLink}
+              to="/account"
+              color="inherit"
+              sx={{ textTransform: "none" }}
+            >
               Account
             </Button>
             {signIn.enabled && signIn.isSignedIn && (
-              <Button onClick={signIn.signOut}>Sign out</Button>
+              <Button onClick={signIn.signOut} sx={{ textTransform: "none" }}>
+                Sign out
+              </Button>
             )}
             {signIn.enabled && !signIn.isSignedIn && !signIn.isLoading && (
-              <Button variant="contained" onClick={signIn.signIn}>
+              <Button variant="contained" onClick={signIn.signIn} sx={{ textTransform: "none" }}>
                 Sign in
               </Button>
             )}
