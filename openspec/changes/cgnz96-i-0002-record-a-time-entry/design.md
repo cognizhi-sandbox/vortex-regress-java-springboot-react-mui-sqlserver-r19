@@ -15,7 +15,19 @@ Table `time_entry`: id, user (subject from the token), entry_date, hours (decima
 
 ## Observability and performance
 
-Actuator health, a Micrometer `Counter` of saved entries exposed at `/actuator/prometheus`, and one SLF4J log line per save. The save path is one insert plus a bounded-timeout notification call, targeting under one second.
+Health: Actuator liveness at `/actuator/health/liveness` and readiness at `/actuator/health/readiness`; readiness checks the SQL Server connection.
+
+Metrics (OBS-104): Micrometer, exposed at `/actuator/prometheus`.
+- Request rate, error rate and duration for each route come from the Spring MVC server metrics (`http.server.requests`, tagged by method, route template, status and outcome), with duration histograms so p95 can be read.
+- Each outside system has client metrics from the one `RestClient` configured for it (`http.client.requests`, tagged by interface key, for example `notification.v1`): call rate, error rate and duration.
+- Resource use is reported by the JVM, Tomcat thread and HikariCP connection pool metrics (how full each is).
+- A business `Counter` of saved entries is kept as well.
+
+Request identifier (OBS-101): the first servlet filter in the chain gives every request an identifier, taking a valid one from the `X-Request-Id` header or generating one. The filter puts it in the logging context (MDC), sends it as `X-Request-Id` on the Notification call, and the error handler returns it in every RFC 9457 problem details response (`requestId` property).
+
+Logs (OBS-102): the application writes one SLF4J log line per save and one per error, as JSON lines in Elastic Common Schema through Logback, on standard output only, never to a file. Each line carries level, timestamp and request identifier. Lines hold identifiers (entry id, user id) and never personal data or free-text fields.
+
+Performance (PERF-001): the target for `POST /api/entries` is p95 at most 300 ms. The request is one insert in one transaction. The Notification call is not made inside the transaction or the request: after the insert commits, the notification is sent in the background, with a connect and read timeout of 2 s set in the Notification client, so its latency does not count against the request time. A failed send is logged once with the request identifier and does not fail the save.
 
 ## Target design
 
