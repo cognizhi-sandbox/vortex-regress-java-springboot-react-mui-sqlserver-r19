@@ -23,4 +23,6 @@ CGNZ96-T-0010 (suite v11): the earlier QA branch had not merged, so its report, 
 | --- | --- | --- | --- |
 | D1 | Time entry storage / Entry saved (C-0025) | 1 | FIXED in place: EntryView.userId |
 
+CI re-run note: the merge gate returned the ticket on CI run 943 (build-and-test, step "exit 1", log unreadable here). Reproduced every build-and-test step at 1a02c16 locally: check-versions, typecheck, lint, format:check, `npm test` (14 passed), backend `./mvnw -B test` (71 passed), frontend vitest, `npm run test:e2e` (4 passed). Nothing failed, so no code change; this commit only re-triggers CI.
+
 INTEGRATION_DEFECTS_RESOLUTION: COMPLETE
