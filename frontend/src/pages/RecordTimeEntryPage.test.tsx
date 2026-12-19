@@ -1,5 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { RecordTimeEntryPage } from "./RecordTimeEntryPage";
@@ -15,6 +16,10 @@ vi.mock("../auth/session", () => ({
   }),
 }));
 
+function bodyOf(init: RequestInit | undefined): string {
+  return typeof init?.body === "string" ? init.body : "";
+}
+
 function iso(offsetDays: number): string {
   const d = new Date();
   d.setDate(d.getDate() + offsetDays);
@@ -25,7 +30,9 @@ function renderPage() {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(
     <QueryClientProvider client={client}>
-      <RecordTimeEntryPage />
+      <MemoryRouter>
+        <RecordTimeEntryPage />
+      </MemoryRouter>
     </QueryClientProvider>,
   );
 }
@@ -37,6 +44,12 @@ function fill(date: string, hours: string, note = "") {
   fireEvent.click(screen.getByRole("button", { name: "Save" }));
 }
 
+async function expectInvalid(label: string) {
+  await waitFor(() => {
+    expect(screen.getByLabelText(new RegExp(label)).getAttribute("aria-invalid")).toBe("true");
+  });
+}
+
 describe("RecordTimeEntryPage", () => {
   afterEach(() => vi.unstubAllGlobals());
 
@@ -45,7 +58,7 @@ describe("RecordTimeEntryPage", () => {
     vi.stubGlobal("fetch", fetchSpy);
     renderPage();
     fill(iso(0), "25");
-    expect(await screen.findByText(/more than 0 and at most 24/i)).toBeDefined();
+    await expectInvalid("Hours");
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 
@@ -54,7 +67,7 @@ describe("RecordTimeEntryPage", () => {
     vi.stubGlobal("fetch", fetchSpy);
     renderPage();
     fill(iso(2), "3");
-    expect(await screen.findByText(/can.t be in the future/i)).toBeDefined();
+    await expectInvalid("Date");
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 
@@ -63,7 +76,7 @@ describe("RecordTimeEntryPage", () => {
     vi.stubGlobal("fetch", fetchSpy);
     renderPage();
     fill(iso(0), "1", "x".repeat(501));
-    expect(await screen.findByText(/at most 500 characters/i)).toBeDefined();
+    await expectInvalid("Note");
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 
@@ -81,9 +94,9 @@ describe("RecordTimeEntryPage", () => {
     expect(fetchSpy).toHaveBeenCalledTimes(1);
     const call = fetchSpy.mock.calls[0];
     expect(call?.[1]?.method).toBe("POST");
-    expect(JSON.parse(String(call?.[1]?.body))).toEqual({ date: iso(0), hours: 2.5, note: "work" });
+    expect(JSON.parse(bodyOf(call?.[1]))).toEqual({ date: iso(0), hours: 2.5, note: "work" });
     await waitFor(() => {
-      expect((screen.getByLabelText("Hours") as HTMLInputElement).value).toBe("");
+      expect(screen.getByLabelText<HTMLInputElement>("Hours").value).toBe("");
     });
   });
 

@@ -12,7 +12,8 @@ import java.time.LocalDate;
 
 /**
  * One recorded time entry. Changing this class changes the schema: regenerate db/schema.sql. There
- * is no way to delete an entry, and several entries may share a user and a date.
+ * is no way to delete an entry, and several entries may share a user and a date. The database
+ * trigger time_entry_note_tidy tidies the note on every insert and update.
  */
 @Entity
 @Table(name = "time_entry")
@@ -40,30 +41,34 @@ public class TimeEntry {
   protected TimeEntry() {}
 
   public TimeEntry(String userId, LocalDate entryDate, BigDecimal hours, String note) {
-    throw new VortexNotImplemented();
+    this.userId = userId;
+    this.entryDate = entryDate;
+    this.hours = hours;
+    this.note = note;
+    this.createdAt = Instant.now();
   }
 
   public Long getId() {
-    throw new VortexNotImplemented();
+    return id;
   }
 
   public String getUserId() {
-    throw new VortexNotImplemented();
+    return userId;
   }
 
   public LocalDate getEntryDate() {
-    throw new VortexNotImplemented();
+    return entryDate;
   }
 
   public BigDecimal getHours() {
-    throw new VortexNotImplemented();
+    return hours;
   }
 
   public String getNote() {
-    throw new VortexNotImplemented();
+    return note;
   }
 
   public Instant getCreatedAt() {
-    throw new VortexNotImplemented();
+    return createdAt;
   }
 }
