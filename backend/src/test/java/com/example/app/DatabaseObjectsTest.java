@@ -76,7 +76,13 @@ class DatabaseObjectsTest {
         new ByteArrayResource(
             ("CREATE TABLE {schema}.app_user (id bigint PRIMARY KEY, name nvarchar(200),"
                     + " email nvarchar(320))\nGO\n"
-                    + "CREATE TABLE {schema}.time_entry (id bigint PRIMARY KEY, note nvarchar(500))\nGO\n")
+                    + "CREATE TABLE {schema}.time_entry (id bigint PRIMARY KEY, user_id nvarchar(256), entry_date date,"
+                    + " hours numeric(4,2), note nvarchar(500), created_at datetimeoffset)\nGO\n"
+                    + "CREATE TABLE {schema}.locked_week (week_start date PRIMARY KEY, locked_by nvarchar(256),"
+                    + " locked_at datetimeoffset)\nGO\n"
+                    + "CREATE TABLE {schema}.audit_log (id bigint identity PRIMARY KEY, entity nvarchar(64),"
+                    + " entity_id nvarchar(64), action nvarchar(16), user_id nvarchar(256),"
+                    + " old_values nvarchar(max), new_values nvarchar(max), changed_at datetimeoffset)\nGO\n")
                 .getBytes(StandardCharsets.UTF_8)),
         new ClassPathResource("db/objects.sql"));
     ThrowawayDatabase.dropSchema(dataSource, other);

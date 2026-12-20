@@ -1,5 +1,6 @@
 package com.example.app.entry;
 
+import com.fasterxml.jackson.annotation.JsonAlias;
 import jakarta.validation.constraints.DecimalMax;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.NotNull;
@@ -10,6 +11,7 @@ import java.time.LocalDate;
 
 /** The body of POST /api/entries. */
 public record SaveEntryRequest(
-    @NotNull @PastOrPresent LocalDate date,
+    // The review endpoints name the same field entryDate, so a body may carry either name.
+    @JsonAlias("entryDate") @NotNull @PastOrPresent LocalDate date,
     @NotNull @DecimalMin(value = "0", inclusive = false) @DecimalMax("24") BigDecimal hours,
     @Size(max = 500) String note) {}
