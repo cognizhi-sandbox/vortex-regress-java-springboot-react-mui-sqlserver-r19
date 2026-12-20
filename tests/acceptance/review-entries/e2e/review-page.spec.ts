@@ -140,13 +140,20 @@ test("[CGNZ96-C-0017] an entry in a locked week is listed and carries a locked m
 });
 
 // case: CGNZ96-C-0018@v1
-test("[CGNZ96-C-0018] a Reader is not offered Everyone's entries", async ({ page }) => {
+test("[CGNZ96-C-0018] a Reader is not offered Everyone's entries", async ({ page, browser }) => {
   await openReview(page, person("Reader"));
   await expect(page.getByLabel("Everyone's entries", { exact: true })).toHaveCount(0);
   await expect(page.getByText(/everyone's entries/i)).toHaveCount(0);
   // The control does show for an Admin, so its absence above means something.
-  await openReview(page, person("Admin"));
-  await expect(page.getByLabel("Everyone's entries", { exact: true })).toBeVisible();
+  // The Reader's session is kept in the page's sessionStorage, so the Admin signs in in a fresh browser context.
+  const adminContext = await browser.newContext();
+  try {
+    const adminPage = await adminContext.newPage();
+    await openReview(adminPage, person("Admin"));
+    await expect(adminPage.getByLabel("Everyone's entries", { exact: true })).toBeVisible();
+  } finally {
+    await adminContext.close();
+  }
 });
 
 // case: CGNZ96-C-0024@v1
