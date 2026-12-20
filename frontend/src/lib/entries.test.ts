@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { entryFormSchema, saveEntry } from "./entries";
+import { entryFormSchema, saveEntry, todayIso } from "./entries";
 
 const today = (() => {
   const d = new Date();
@@ -63,5 +63,64 @@ describe("saveEntry", () => {
     await expect(saveEntry({ date: today, hours: "1", note: "" })).rejects.toMatchObject({
       status: 400,
     });
+  });
+});
+
+describe("entryFormSchema messages", () => {
+  const messages = (hours: string, note: string, date: string) => {
+    const r = entryFormSchema.safeParse({ date, hours, note });
+    return r.success
+      ? {}
+      : Object.fromEntries(r.error.issues.map((i) => [String(i.path[0]), i.message]));
+  };
+
+  it("words each refusal", () => {
+    const m = messages("0", "x".repeat(503), "");
+    expect(m).toEqual({
+      date: "Enter a date.",
+      hours: "Hours must be more than 0 and at most 24.",
+      note: "Note can be at most 500 characters. Remove 3 characters.",
+    });
+    expect(messages("1", "", "2999-01-01").date).toMatch(
+      /^Date can’t be in the future\. Choose today \(\d{1,2} \w{3} \d{4}\) or earlier\.$/,
+    );
+  });
+
+  it("accepts today, a past day and exactly 24 hours, and refuses blank hours", () => {
+    expect(messages("24", "", today)).toEqual({});
+    expect(messages("1", "", "2000-01-01")).toEqual({});
+    expect(messages("  ", "", today).hours).toBeDefined();
+    expect(messages("24.01", "", today).hours).toBeDefined();
+  });
+
+  it("todayIso is the local date", () => {
+    expect(todayIso()).toBe(today);
+  });
+
+  it("sends a non-empty note as typed", async () => {
+    const spy = vi.fn<typeof fetch>(async () =>
+      Response.json(
+        { id: 2, date: today, hours: 1.5, note: " hi ", createdAt: "x" },
+        { status: 201 },
+      ),
+    );
+    vi.stubGlobal("fetch", spy);
+    await saveEntry({ date: today, hours: "1.5", note: " hi " });
+    const init = spy.mock.calls[0]?.[1];
+    expect(init?.method).toBe("POST");
+    expect(new Headers(init?.headers).get("Content-Type")).toBe("application/json");
+    expect(JSON.parse(bodyOf(init))).toEqual({ date: today, hours: 1.5, note: " hi " });
+    vi.unstubAllGlobals();
+  });
+
+  it("names the status in the error message", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn<typeof fetch>(async () => new Response("{}", { status: 503 })),
+    );
+    await expect(saveEntry({ date: today, hours: "1", note: "" })).rejects.toThrow(
+      "The entry could not be saved (HTTP 503).",
+    );
+    vi.unstubAllGlobals();
   });
 });
