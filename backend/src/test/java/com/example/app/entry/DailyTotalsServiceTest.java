@@ -33,8 +33,8 @@ class DailyTotalsServiceTest {
   @Test
   @DisplayName("[CGNZ96-C-0010] the totals are the view's rows, not summed by the service")
   void passesTheViewRowsThrough() {
-    given(repo.find(eq("u"), eq(FROM), eq(TO), anyInt(), anyInt()))
-        .willReturn(List.of(new DailyTotal(LocalDate.of(2026, 10, 5), "u", new BigDecimal("7.00"))));
+    DailyTotal seven = new DailyTotal(LocalDate.of(2026, 10, 5), "u", new BigDecimal("7.00"));
+    given(repo.find(eq("u"), eq(FROM), eq(TO), anyInt(), anyInt())).willReturn(List.of(seven));
     given(repo.count("u", FROM, TO)).willReturn(1L);
     given(holidays.holidays(anyInt(), any())).willReturn(new HolidayResult(true, List.of()));
     DailyTotalsResponse r = get("NZ", false);
@@ -78,8 +78,8 @@ class DailyTotalsServiceTest {
   @Test
   @DisplayName("[CGNZ96-C-0016] a failed Holidays call leaves the totals and marks nothing")
   void survivesHolidaysFailing() {
-    given(repo.find(any(), any(), any(), anyInt(), anyInt()))
-        .willReturn(List.of(new DailyTotal(LocalDate.of(2026, 10, 26), "u", new BigDecimal("6"))));
+    DailyTotal six = new DailyTotal(LocalDate.of(2026, 10, 26), "u", new BigDecimal("6"));
+    given(repo.find(any(), any(), any(), anyInt(), anyInt())).willReturn(List.of(six));
     given(holidays.holidays(anyInt(), any())).willReturn(new HolidayResult(false, List.of()));
     DailyTotalsResponse r = get("NZ", false);
     assertThat(r.holidaysAvailable()).isFalse();

@@ -189,6 +189,7 @@ class ReviewDatabaseTest {
 
   @Test
   void everyChangeIsAudited() {
+    locks.lock(LocalDate.of(2025, 7, 7), "admin-audit");
     insert("a-user", LocalDate.of(2024, 7, 1), "1", "first");
     jdbc.update("UPDATE " + t("time_entry") + " SET hours = 2 WHERE user_id = 'a-user'");
     jdbc.update("DELETE FROM " + t("time_entry") + " WHERE user_id = 'a-user'");
@@ -196,7 +197,6 @@ class ReviewDatabaseTest {
         jdbc.queryForList(
             "SELECT action FROM " + t("audit_log") + " WHERE user_id = 'a-user' ORDER BY id", String.class);
     assertThat(actions).containsExactly("INSERT", "UPDATE", "DELETE");
-    locks.lock(LocalDate.of(2025, 7, 7), "admin-audit");
     assertThat(
             jdbc.queryForObject(
                 "SELECT count(*) FROM " + t("audit_log") + " WHERE user_id = 'admin-audit' AND entity = 'locked_week'",
