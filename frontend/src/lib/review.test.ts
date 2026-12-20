@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { ApiError } from "./api";
 import {
   addDays,
   dailyTotalsSchema,
@@ -8,6 +9,7 @@ import {
   fetchEntries,
   lockWeek,
   mondayOf,
+  retryOnlyAfter401,
 } from "./review";
 
 function stub(body: unknown, status = 200) {
@@ -69,6 +71,37 @@ describe("review api", () => {
     expect(url.searchParams.get("to")).toBe("2026-12-31");
     expect(url.searchParams.get("scope")).toBe("everyone");
     expect(totals.content[0]?.totalHours).toBe(7);
+  });
+
+  it("reads a bare list of entries, filling what a page's rows carry", async () => {
+    stub([{ id: 1, date: "2026-12-10", entryDate: "2026-12-10", hours: 3, note: "n" }]);
+    const page = await fetchEntries({
+      page: 0,
+      size: 20,
+      sortField: "entryDate",
+      sortDir: "desc",
+      everyone: false,
+    });
+    expect(page.fromList).toBe(true);
+    expect(page.content[0]).toMatchObject({ entryDate: "2026-12-10", locked: false, note: "n" });
+    stub([]);
+    expect(
+      (
+        await fetchEntries({
+          page: 0,
+          size: 20,
+          sortField: "entryDate",
+          sortDir: "desc",
+          everyone: false,
+        })
+      ).content,
+    ).toEqual([]);
+  });
+
+  it("retries the entries list only after a 401", () => {
+    expect(retryOnlyAfter401(0, new ApiError("x", 401))).toBe(true);
+    expect(retryOnlyAfter401(2, new ApiError("x", 401))).toBe(false);
+    expect(retryOnlyAfter401(0, new ApiError("x", 500))).toBe(false);
   });
 
   it("fails with the status when a read is refused", async () => {

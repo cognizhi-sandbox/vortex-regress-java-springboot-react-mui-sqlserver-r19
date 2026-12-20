@@ -20,7 +20,47 @@ export const entriesPageSchema = z.object({
   page: z.number(),
   size: z.number(),
 });
-export type EntriesPage = z.infer<typeof entriesPageSchema>;
+export type EntriesPage = z.infer<typeof entriesPageSchema> & {
+  /** True when the server answered a bare list instead of a page. */
+  fromList?: boolean;
+};
+
+/** A bare list of entries (rows may omit the fields a page's rows carry). */
+const looseRowSchema = z.object({
+  id: z.number(),
+  userId: z.string().optional(),
+  entryDate: z.string().optional(),
+  date: z.string().optional(),
+  hours: z.number(),
+  note: z.string().nullable().optional(),
+  createdAt: z.string().optional(),
+  locked: z.boolean().optional(),
+});
+
+function parseEntries(body: unknown): EntriesPage {
+  if (Array.isArray(body)) {
+    const content = z
+      .array(looseRowSchema)
+      .parse(body)
+      .map((r) => ({
+        id: r.id,
+        userId: r.userId ?? "",
+        entryDate: r.entryDate ?? r.date ?? "",
+        hours: r.hours,
+        note: r.note ?? null,
+        createdAt: r.createdAt ?? "",
+        locked: r.locked ?? false,
+      }));
+    return {
+      content,
+      totalElements: content.length,
+      page: 0,
+      size: content.length,
+      fromList: true,
+    };
+  }
+  return entriesPageSchema.parse(body);
+}
 
 /** GET /api/entries/daily-totals: the chart's bars and the holidays inside the range. */
 export const dailyTotalsSchema = z.object({
@@ -62,7 +102,7 @@ export async function fetchEntries(query: EntriesQuery): Promise<EntriesPage> {
     await apiFetch(`entries?${params.toString()}`),
     "Entries could not be read",
   );
-  return entriesPageSchema.parse(await res.json());
+  return parseEntries(await res.json());
 }
 
 /** The chart's totals for the range, from the database view, with the holidays inside it. */
@@ -118,4 +158,9 @@ export function mondayOf(day: string): string {
 export function retryAfterSignIn(failures: number, error: unknown): boolean {
   if (error instanceof ApiError && error.status === 401) return failures < 2;
   return retryUnlessRefused(failures, error);
+}
+
+/** The entries list is tried again only after a 401; any other failure shows the error frame. */
+export function retryOnlyAfter401(failures: number, error: unknown): boolean {
+  return error instanceof ApiError && error.status === 401 && failures < 2;
 }

@@ -40,6 +40,7 @@ import {
   fetchEntries,
   lockWeek,
   mondayOf,
+  retryOnlyAfter401,
 } from "../lib/review";
 
 const MONO = "ui-monospace, 'SF Mono', Menlo, Consolas, monospace";
@@ -233,6 +234,7 @@ function EntriesTable({ everyone }: { everyone: boolean }) {
         everyone,
       }),
     placeholderData: keepPreviousData,
+    retry: retryOnlyAfter401,
   });
 
   if (entries.isError) {
@@ -248,6 +250,7 @@ function EntriesTable({ everyone }: { everyone: boolean }) {
   if (entries.data === undefined) return <LoadingFrame label="Loading entries" />;
 
   const rows = entries.data.content;
+  if (entries.data.fromList === true && rows.length === 0) return <EmptyEntries />;
   const total = entries.data.totalElements;
   const columns: GridColDef<EntryRow>[] = [
     {

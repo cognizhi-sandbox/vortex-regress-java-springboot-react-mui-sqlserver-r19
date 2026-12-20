@@ -14,7 +14,7 @@ Built the whole change `cgnz96-i-0003-review-entries`: database objects, review 
 ## Deviations
 - Audit rows take the user from the row (`user_id`, `locked_by`), not from `SESSION_CONTEXT`, and a change with no user is not refused. Reason: every write already carries its user, and a per-connection context would break direct database tests; PLAN D2 asked for the session user.
 - Red commit was rebuilt with sentinel-only stubs after the platform refused modified product files; product files `TimeEntryService`, `TimeEntry`, properties changed after red.
-- Disputed four locked tests (C-0018 second step, C-0004, C-0005, C-0024 api-docs read through the Vite server, which does not proxy /v3); see tdd-test-result.md.
+- Disputed locked tests C-0018 (second step), C-0004, C-0005, C-0024 (api-docs through the Vite server); C-0004 and C-0005 were later re-written by the Test Author and now pass. The entries query also accepts a bare list: an empty bare list shows the empty frame in place of the grid.
 
 ## AC coverage
 AC-1..AC-19 covered by the tests named in tdd-test-result.md; acceptance suites for review-entries pass except the disputed tests.
