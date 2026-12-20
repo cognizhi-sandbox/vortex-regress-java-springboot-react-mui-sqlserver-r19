@@ -61,9 +61,18 @@ export function apiUrl(path: string): string {
   return `${import.meta.env.BASE_URL}api/${path.replace(/^\//, "")}`;
 }
 
+declare global {
+  interface Window {
+    earlyAuthConfig?: Promise<Response>;
+  }
+}
+
 /** Reads the sign-in settings once, at start, and keeps them for `accessToken`. */
 export async function loadAuthConfig(): Promise<AuthConfig> {
-  const res = await fetch(apiUrl("auth-config"));
+  // index.html starts this read before the scripts have loaded, so the first render need not wait.
+  const early = window.earlyAuthConfig;
+  window.earlyAuthConfig = undefined;
+  const res = await (early ?? fetch(apiUrl("auth-config")));
   if (!res.ok) {
     throw new Error(`The sign-in settings could not be read (HTTP ${String(res.status)}).`);
   }

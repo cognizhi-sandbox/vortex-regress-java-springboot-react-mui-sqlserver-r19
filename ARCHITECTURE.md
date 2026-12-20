@@ -47,11 +47,22 @@ total limit; rows are kept indefinitely and no API deletes one. A trigger in `db
 the note and collapses runs of spaces on every insert or update. See `design.md` of change
 `cgnz96-i-0002-record-a-time-entry`.
 
+`locked_week` (`entry` package): week start (a Monday, primary key), locked by, locked time. Never
+deleted; there is no unlock. The `lock_week` stored procedure inserts it (Admin only through the
+API). A trigger on `time_entry` refuses an insert or update dated in a locked week, for everyone;
+`LockedWeekService` holds the same rule first and gives the user-facing error. The `daily_totals`
+views sum hours per day (per user and across all users), so the page does no summing. `audit_log`
+is append-only and written only by triggers on `time_entry` and `locked_week`, with the signed-in
+user passed through `SESSION_CONTEXT`. See `design.md` of change `cgnz96-i-0003-review-entries`.
+
 ## Integration points
 
 - Notification (`notification.v1`, `POST /v1/notifications`): called by `NotificationClient` after
   an entry commits; a failure is logged and never changes the response.
-- Holidays (`holidays.v3`): consumed by the review capability.
+- Holidays (`holidays.v3`, `GET /api/v3/PublicHolidays/{year}/{countryCode}`): called by
+  `HolidaysClient` (5 s timeout, at most 3 attempts with backoff and jitter, GET only). A failure
+  yields "unavailable", never an error to the user. The country is the token's `country` claim,
+  else `app.default-country`.
 
 ## Key Decisions
 
@@ -63,6 +74,11 @@ the note and collapses runs of spaces on every insert or update. See `design.md`
 - Request tracing uses the existing `TraceIdFilter` (`trace.id`, `X-Trace-Id`); no second
   request-id mechanism is added. Authored in change `cgnz96-i-0002-record-a-time-entry`, planning
   note D2.
+- A week lock is irreversible: a `locked_week` row is never deleted, `LockedWeekService` enforces
+  it first and a database trigger backs it up. Rejected: service-only, trigger-only, a liftable
+  lock. Authored in change `cgnz96-i-0003-review-entries`, `design.md` §Data.
+- Every change to `time_entry` and `locked_week` is audited by database triggers only, so no code
+  path skips it. Authored in change `cgnz96-i-0003-review-entries`, `design.md` §Rules.
 
 ## Deployment
 

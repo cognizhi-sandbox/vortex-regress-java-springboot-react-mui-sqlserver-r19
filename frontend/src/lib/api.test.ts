@@ -58,6 +58,15 @@ describe("apiUrl", () => {
 });
 
 describe("loadAuthConfig", () => {
+  it("uses the read index.html started early, once, instead of asking again", async () => {
+    const fetchSpy = vi.fn<typeof fetch>();
+    vi.stubGlobal("fetch", fetchSpy);
+    window.earlyAuthConfig = Promise.resolve(Response.json(ON));
+    expect(await loadAuthConfig()).toEqual(ON);
+    expect(fetchSpy).not.toHaveBeenCalled();
+    expect(window.earlyAuthConfig).toBeUndefined();
+  });
+
   it("reads the provider settings from the backend", async () => {
     const fetchMock = vi.fn<typeof fetch>(async () => Response.json(ON));
     vi.stubGlobal("fetch", fetchMock);

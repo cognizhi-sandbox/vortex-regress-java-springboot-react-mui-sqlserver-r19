@@ -1,0 +1,598 @@
+{
+  "key": "CGNZ96-MCK-21",
+  "mockup": "artifacts/CGNZ96-S-0003/design/mockup-lock-a-week-confirm-admin-mobile.html",
+  "url": "http://localhost:5181/review-entries",
+  "width": 390,
+  "at": "2026-12-20T01:47:06.206Z",
+  "pixelDifference": 0.842,
+  "pageHeights": {
+    "mockup": 900,
+    "built": 1440
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "Arial": "loaded",
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "builtNotLoaded": [
+      "ui-monospace"
+    ]
+  },
+  "differences": [
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "box",
+      "mockup": "127x32",
+      "built": "87x24"
+    },
+    {
+      "kind": "missing",
+      "text": "PR",
+      "mockup": "span at 342,12"
+    },
+    {
+      "kind": "missing",
+      "text": "Home / Review entries",
+      "mockup": "div at 16,72"
+    },
+    {
+      "kind": "missing",
+      "text": "Home",
+      "mockup": "a at 16,73"
+    },
+    {
+      "kind": "style",
+      "text": "Review entries",
+      "prop": "position",
+      "mockup": "16,94",
+      "built": "16,80"
+    },
+    {
+      "kind": "style",
+      "text": "Entries newest first and total hours per day. Lock a week to stop its entries changing.",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "Entries newest first and total hours per day. Lock a week to stop its entries changing.",
+      "prop": "position",
+      "mockup": "16,127",
+      "built": "16,110"
+    },
+    {
+      "kind": "style",
+      "text": "Lock a week",
+      "prop": "box",
+      "mockup": "175x48",
+      "built": "358x37"
+    },
+    {
+      "kind": "style",
+      "text": "Lock a week",
+      "prop": "position",
+      "mockup": "16,185",
+      "built": "16,218"
+    },
+    {
+      "kind": "style",
+      "text": "Record time entry",
+      "prop": "box",
+      "mockup": "175x48",
+      "built": "358x37"
+    },
+    {
+      "kind": "style",
+      "text": "Record time entry",
+      "prop": "position",
+      "mockup": "199,185",
+      "built": "16,174"
+    },
+    {
+      "kind": "style",
+      "text": "Everyone’s entries",
+      "prop": "position",
+      "mockup": "31,272",
+      "built": "91,289"
+    },
+    {
+      "kind": "missing",
+      "text": "Showing entries and totals from all users.",
+      "mockup": "div at 31,306"
+    },
+    {
+      "kind": "missing",
+      "text": "Hours per day · all users",
+      "mockup": "h2 at 29,368"
+    },
+    {
+      "kind": "missing",
+      "text": "23 Nov – 19 Dec 2026 · holidays for South Africa",
+      "mockup": "div at 29,392"
+    },
+    {
+      "kind": "missing",
+      "text": "Close",
+      "mockup": "button at 326,477"
+    },
+    {
+      "kind": "style",
+      "text": "Weeks run Monday to Sunday. Choose the week to lock.",
+      "prop": "size",
+      "mockup": "14px",
+      "built": "16px"
+    },
+    {
+      "kind": "style",
+      "text": "Weeks run Monday to Sunday. Choose the week to lock.",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "Weeks run Monday to Sunday. Choose the week to lock.",
+      "prop": "box",
+      "mockup": "358x21",
+      "built": "278x48"
+    },
+    {
+      "kind": "style",
+      "text": "Weeks run Monday to Sunday. Choose the week to lock.",
+      "prop": "position",
+      "mockup": "16,525",
+      "built": "56,305"
+    },
+    {
+      "kind": "style",
+      "text": "Week starting (Monday)",
+      "prop": "size",
+      "mockup": "12px",
+      "built": "16px"
+    },
+    {
+      "kind": "style",
+      "text": "Week starting (Monday)",
+      "prop": "weight",
+      "mockup": "600",
+      "built": "400"
+    },
+    {
+      "kind": "style",
+      "text": "Week starting (Monday)",
+      "prop": "color",
+      "mockup": "rgb(28, 36, 48)",
+      "built": "rgb(90, 100, 115)"
+    },
+    {
+      "kind": "style",
+      "text": "Week starting (Monday)",
+      "prop": "box",
+      "mockup": "358x18",
+      "built": "123x17"
+    },
+    {
+      "kind": "style",
+      "text": "Week starting (Monday)",
+      "prop": "position",
+      "mockup": "16,562",
+      "built": "70,360"
+    },
+    {
+      "kind": "style",
+      "text": "Mon 14 Dec 2026 to Sun 20 Dec 2026",
+      "prop": "size",
+      "mockup": "14px",
+      "built": "16px"
+    },
+    {
+      "kind": "style",
+      "text": "Mon 14 Dec 2026 to Sun 20 Dec 2026",
+      "prop": "box",
+      "mockup": "358x48",
+      "built": "278x40"
+    },
+    {
+      "kind": "style",
+      "text": "Mon 14 Dec 2026 to Sun 20 Dec 2026",
+      "prop": "position",
+      "mockup": "16,586",
+      "built": "56,369"
+    },
+    {
+      "kind": "missing",
+      "text": "Mon 14 Dec 2026",
+      "mockup": "span at 59,591"
+    },
+    {
+      "kind": "missing",
+      "text": "to Sun 20 Dec 2026",
+      "mockup": "span at 59,613"
+    },
+    {
+      "kind": "missing",
+      "text": "Locking can’t be undone. Nobody, including Admins, will be able to add or change entries dated 14–20 Dec 2026. They stay visible, marked Locked.",
+      "mockup": "div at 59,663"
+    },
+    {
+      "kind": "style",
+      "text": "Locking can’t be undone.",
+      "prop": "color",
+      "mockup": "rgb(92, 54, 0)",
+      "built": "rgb(101, 94, 93)"
+    },
+    {
+      "kind": "style",
+      "text": "Locking can’t be undone.",
+      "prop": "background",
+      "mockup": "rgb(255, 244, 229)",
+      "built": "rgb(254, 253, 252)"
+    },
+    {
+      "kind": "style",
+      "text": "Locking can’t be undone.",
+      "prop": "box",
+      "mockup": "302x21",
+      "built": "153x17"
+    },
+    {
+      "kind": "style",
+      "text": "Locking can’t be undone.",
+      "prop": "position",
+      "mockup": "59,663",
+      "built": "72,466"
+    },
+    {
+      "kind": "style",
+      "text": "Lock week of 14 Dec",
+      "prop": "box",
+      "mockup": "358x48",
+      "built": "160x37"
+    },
+    {
+      "kind": "style",
+      "text": "Lock week of 14 Dec",
+      "prop": "position",
+      "mockup": "16,776",
+      "built": "174,607"
+    },
+    {
+      "kind": "style",
+      "text": "Cancel",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "Cancel",
+      "prop": "box",
+      "mockup": "358x48",
+      "built": "64x37"
+    },
+    {
+      "kind": "style",
+      "text": "Cancel",
+      "prop": "position",
+      "mockup": "16,832",
+      "built": "102,607"
+    },
+    {
+      "kind": "extra",
+      "text": "Open navigation",
+      "built": "button at 8,8"
+    },
+    {
+      "kind": "extra",
+      "text": "Account",
+      "built": "a at 243,9"
+    },
+    {
+      "kind": "extra",
+      "text": "Sign out",
+      "built": "button at 316,9"
+    },
+    {
+      "kind": "extra",
+      "text": "on",
+      "built": "input at -5,280"
+    },
+    {
+      "kind": "extra",
+      "text": "Showing only your entries. Turn on to see all users.",
+      "built": "p at 33,334"
+    },
+    {
+      "kind": "extra",
+      "text": "Admin",
+      "built": "span at 306,372"
+    },
+    {
+      "kind": "extra",
+      "text": "Hours per day",
+      "built": "h2 at 33,436"
+    },
+    {
+      "kind": "extra",
+      "text": "Mon 23 Nov 2026 – Sun 20 Dec 2026",
+      "built": "span at 33,463"
+    },
+    {
+      "kind": "extra",
+      "text": "Your hours",
+      "built": "span at 254,450"
+    },
+    {
+      "kind": "extra",
+      "text": "Holiday marks are unavailable",
+      "built": "div at 83,504"
+    },
+    {
+      "kind": "extra",
+      "text": "23",
+      "built": "tspan at 95,719"
+    },
+    {
+      "kind": "extra",
+      "text": "24",
+      "built": "tspan at 104,719"
+    },
+    {
+      "kind": "extra",
+      "text": "25",
+      "built": "tspan at 112,719"
+    },
+    {
+      "kind": "extra",
+      "text": "26",
+      "built": "tspan at 121,719"
+    },
+    {
+      "kind": "extra",
+      "text": "27",
+      "built": "tspan at 129,719"
+    },
+    {
+      "kind": "extra",
+      "text": "28",
+      "built": "tspan at 138,719"
+    },
+    {
+      "kind": "extra",
+      "text": "29",
+      "built": "tspan at 146,719"
+    },
+    {
+      "kind": "extra",
+      "text": "30",
+      "built": "tspan at 155,719"
+    },
+    {
+      "kind": "extra",
+      "text": "1",
+      "built": "tspan at 167,719"
+    },
+    {
+      "kind": "extra",
+      "text": "2",
+      "built": "tspan at 175,719"
+    },
+    {
+      "kind": "extra",
+      "text": "3",
+      "built": "tspan at 184,719"
+    },
+    {
+      "kind": "extra",
+      "text": "4",
+      "built": "tspan at 193,719"
+    },
+    {
+      "kind": "extra",
+      "text": "5",
+      "built": "tspan at 201,719"
+    },
+    {
+      "kind": "extra",
+      "text": "6",
+      "built": "tspan at 210,719"
+    },
+    {
+      "kind": "extra",
+      "text": "7",
+      "built": "tspan at 218,719"
+    },
+    {
+      "kind": "extra",
+      "text": "8",
+      "built": "tspan at 227,719"
+    },
+    {
+      "kind": "extra",
+      "text": "9",
+      "built": "tspan at 235,719"
+    },
+    {
+      "kind": "extra",
+      "text": "10",
+      "built": "tspan at 240,719"
+    },
+    {
+      "kind": "extra",
+      "text": "11",
+      "built": "tspan at 249,719"
+    },
+    {
+      "kind": "extra",
+      "text": "12",
+      "built": "tspan at 257,719"
+    },
+    {
+      "kind": "extra",
+      "text": "13",
+      "built": "tspan at 266,719"
+    },
+    {
+      "kind": "extra",
+      "text": "14",
+      "built": "tspan at 274,719"
+    },
+    {
+      "kind": "extra",
+      "text": "15",
+      "built": "tspan at 283,719"
+    },
+    {
+      "kind": "extra",
+      "text": "16",
+      "built": "tspan at 291,719"
+    },
+    {
+      "kind": "extra",
+      "text": "17",
+      "built": "tspan at 300,719"
+    },
+    {
+      "kind": "extra",
+      "text": "18",
+      "built": "tspan at 308,719"
+    },
+    {
+      "kind": "extra",
+      "text": "19",
+      "built": "tspan at 317,719"
+    },
+    {
+      "kind": "extra",
+      "text": "20",
+      "built": "tspan at 326,719"
+    },
+    {
+      "kind": "extra",
+      "text": "0",
+      "built": "tspan at 83,705"
+    },
+    {
+      "kind": "extra",
+      "text": "Your entries",
+      "built": "h2 at 33,808"
+    },
+    {
+      "kind": "extra",
+      "text": "7 entries · entries in a locked week can’t be added or changed",
+      "built": "span at 33,835"
+    },
+    {
+      "kind": "extra",
+      "text": "Sat 19 Dec 2026",
+      "built": "p at 33,900"
+    },
+    {
+      "kind": "extra",
+      "text": "4 h",
+      "built": "p at 334,900"
+    },
+    {
+      "kind": "extra",
+      "text": "Admin Client call — Harbour Freight onboarding",
+      "built": "p at 33,924"
+    },
+    {
+      "kind": "extra",
+      "text": "5.5 h",
+      "built": "p at 318,969"
+    },
+    {
+      "kind": "extra",
+      "text": "Admin Sprint review prep and demo notes",
+      "built": "p at 33,992"
+    },
+    {
+      "kind": "extra",
+      "text": "Fri 18 Dec 2026",
+      "built": "p at 33,1037"
+    },
+    {
+      "kind": "extra",
+      "text": "9 h",
+      "built": "p at 334,1037"
+    },
+    {
+      "kind": "extra",
+      "text": "Admin Payroll export mapping and unit tests",
+      "built": "p at 33,1061"
+    },
+    {
+      "kind": "extra",
+      "text": "Wed 16 Dec 2026",
+      "built": "p at 33,1106"
+    },
+    {
+      "kind": "extra",
+      "text": "8.5 h",
+      "built": "p at 318,1106"
+    },
+    {
+      "kind": "extra",
+      "text": "Admin Code review and pairing",
+      "built": "p at 33,1130"
+    },
+    {
+      "kind": "extra",
+      "text": "Tue 15 Dec 2026",
+      "built": "p at 33,1175"
+    },
+    {
+      "kind": "extra",
+      "text": "3 h",
+      "built": "p at 334,1175"
+    },
+    {
+      "kind": "extra",
+      "text": "7 h",
+      "built": "p at 334,1243"
+    },
+    {
+      "kind": "extra",
+      "text": "Admin Release planning for January",
+      "built": "p at 33,1267"
+    },
+    {
+      "kind": "extra",
+      "text": "Fri 11 Dec 2026",
+      "built": "p at 33,1312"
+    },
+    {
+      "kind": "extra",
+      "text": "Admin Team retro and backlog grooming",
+      "built": "p at 33,1335"
+    },
+    {
+      "kind": "extra",
+      "text": "Need help? Contact your administrator",
+      "built": "span at 172,1408"
+    },
+    {
+      "kind": "extra",
+      "text": "2026-12-14",
+      "built": "input at 56,388"
+    },
+    {
+      "kind": "extra",
+      "text": "Defaults to this week.",
+      "built": "p at 56,415"
+    },
+    {
+      "kind": "extra",
+      "text": "Locking can’t be undone. Nobody, including Admins, will be able to add or change entries dated 14 Dec – 20 Dec. Those entries stay visible, marked Locked.",
+      "built": "div at 72,457"
+    }
+  ]
+}
