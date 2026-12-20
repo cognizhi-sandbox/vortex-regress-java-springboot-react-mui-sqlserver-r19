@@ -116,7 +116,11 @@ test("[CGNZ96-C-0012] turning Everyone's entries off shows only the Admin's own 
   await expect(page.getByRole("grid")).toContainText("c12-other");
   const totals = page.waitForResponse((r) => /daily-totals/.test(r.url()) && !/everyone/.test(r.url()) && r.ok());
   await toggle.uncheck();
-  await totals;
+  const body = JSON.stringify(await (await totals).json());
+  // The Admin's own day total is 1 hour; all users together would be 3.
+  expect(body).toContain("2026-12-08");
+  expect(body).toMatch(/\b1(\.0)?\b/);
+  expect(body).not.toMatch(/\b3(\.0)?\b/);
   await expect(page.getByRole("grid")).toContainText("c12-admin");
   await expect(page.getByRole("grid")).not.toContainText("c12-other");
 });
@@ -140,13 +144,20 @@ test("[CGNZ96-C-0017] an entry in a locked week is listed and carries a locked m
 });
 
 // case: CGNZ96-C-0018@v1
-test("[CGNZ96-C-0018] a Reader is not offered Everyone's entries", async ({ page }) => {
+test("[CGNZ96-C-0018] a Reader is not offered Everyone's entries", async ({ page, browser }) => {
   await openReview(page, person("Reader"));
   await expect(page.getByLabel("Everyone's entries", { exact: true })).toHaveCount(0);
   await expect(page.getByText(/everyone's entries/i)).toHaveCount(0);
   // The control does show for an Admin, so its absence above means something.
-  await openReview(page, person("Admin"));
-  await expect(page.getByLabel("Everyone's entries", { exact: true })).toBeVisible();
+  // The Reader's session is kept in the page's sessionStorage, so the Admin signs in in a fresh browser context.
+  const adminContext = await browser.newContext();
+  try {
+    const adminPage = await adminContext.newPage();
+    await openReview(adminPage, person("Admin"));
+    await expect(adminPage.getByLabel("Everyone's entries", { exact: true })).toBeVisible();
+  } finally {
+    await adminContext.close();
+  }
 });
 
 // case: CGNZ96-C-0024@v1
