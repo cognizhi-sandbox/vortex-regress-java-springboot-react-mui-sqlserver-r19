@@ -25,7 +25,7 @@ import org.springframework.test.util.ReflectionTestUtils;
 
 class EntryQueryServiceTest {
 
-  private final TimeEntryRepository repo = mock(TimeEntryRepository.class);
+  private final EntryListRepository repo = mock(EntryListRepository.class);
   private final LockedWeekService locks = mock(LockedWeekService.class);
   private final EntryQueryService service = new EntryQueryService(repo, locks);
 

@@ -90,14 +90,14 @@ function renderPage() {
 describe("ReviewEntriesPage", () => {
   afterEach(() => vi.unstubAllGlobals());
 
-  it("[CGNZ96-C-0004] with no entries it shows the shared empty frame", async () => {
+  it("with no entries it shows the shared empty frame", async () => {
     install({ entries: () => [] });
     renderPage();
     expect(await screen.findByTestId("empty-frame")).toBeTruthy();
     expect(screen.getByText("No time entries yet")).toBeTruthy();
   });
 
-  it("[CGNZ96-C-0005] a failed load shows the shared error frame and Retry loads again", async () => {
+  it("a failed load shows the shared error frame and Retry loads again", async () => {
     let failing = true;
     install({ entriesStatus: () => (failing ? 500 : 200) });
     renderPage();

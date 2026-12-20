@@ -45,7 +45,8 @@ class LockedWeekServiceTest {
 
   @Test
   void reportsWhichDatesAreLocked() {
-    given(weeks.findAllById(any())).willReturn(List.of(lockedRow()));
+    LockedWeek row = lockedRow();
+    given(weeks.findAllById(any())).willReturn(List.of(row));
     Set<LocalDate> locked =
         service.lockedAmong(List.of(LocalDate.of(2026, 12, 16), LocalDate.of(2026, 12, 22)));
     assertThat(locked).containsExactly(LocalDate.of(2026, 12, 16));

@@ -78,12 +78,12 @@ class ReviewDatabaseTest {
     insert("v-user", day, "3", "a");
     insert("v-user", day, "4", "b");
     insert("v-other", day, "1", "c");
+    List<DailyTotal> mine = totals.find("v-user", day, day, 0, 50);
     BigDecimal viewed =
         jdbc.queryForObject(
             "SELECT total_hours FROM " + t("daily_totals") + " WHERE user_id = ? AND entry_date = ?",
             BigDecimal.class, "v-user", day);
     assertThat(viewed).isEqualByComparingTo("7");
-    List<DailyTotal> mine = totals.find("v-user", day, day, 0, 50);
     assertThat(mine).singleElement().satisfies(d -> assertThat(d.totalHours()).isEqualByComparingTo("7"));
     assertThat(totals.count("v-user", day, day)).isEqualTo(1);
     List<DailyTotal> all = totals.find(null, day, day, 0, 50);

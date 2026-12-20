@@ -10,4 +10,8 @@ public record DailyTotalsResponse(
     int page,
     int size,
     List<Holiday> holidays,
-    boolean holidaysAvailable) {}
+    boolean holidaysAvailable) {
+  public DailyTotalsResponse {
+    throw new IllegalStateException("VortexNotImplemented");
+  }
+}

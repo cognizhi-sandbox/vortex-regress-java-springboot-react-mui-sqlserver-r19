@@ -9,10 +9,10 @@ public class EntryQueryService {
   public static final int DEFAULT_SIZE = 20;
   public static final int MAX_SIZE = 100;
 
-  private final TimeEntryRepository entries;
+  private final EntryListRepository entries;
   private final LockedWeekService locks;
 
-  public EntryQueryService(TimeEntryRepository entries, LockedWeekService locks) {
+  public EntryQueryService(EntryListRepository entries, LockedWeekService locks) {
     this.entries = entries;
     this.locks = locks;
   }

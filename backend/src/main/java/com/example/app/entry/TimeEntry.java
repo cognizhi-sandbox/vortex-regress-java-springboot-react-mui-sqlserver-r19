@@ -5,7 +5,6 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.Index;
 import jakarta.persistence.Table;
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -17,9 +16,7 @@ import java.time.LocalDate;
  * trigger time_entry_note_tidy tidies the note on every insert and update.
  */
 @Entity
-@Table(
-    name = "time_entry",
-    indexes = @Index(name = "ix_time_entry_user_date", columnList = "user_id, entry_date, id"))
+@Table(name = "time_entry")
 public class TimeEntry {
 
   @Id
