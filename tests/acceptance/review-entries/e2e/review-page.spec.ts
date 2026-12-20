@@ -171,8 +171,9 @@ test("[CGNZ96-C-0024] no unlock control on the page and no unlock endpoint in th
   await expect(page.getByRole("button", { name: /unlock/i })).toHaveCount(0);
   await expect(page.getByRole("link", { name: /unlock/i })).toHaveCount(0);
   await expect(page.getByRole("checkbox", { name: /unlock/i })).toHaveCount(0);
+  // The backend (:8181) serves the contract; the frontend dev server proxies only /api.
   // The documented API has no path that unlocks or removes a week's lock.
-  const docs = await request.get("/v3/api-docs");
+  const docs = await request.get("http://127.0.0.1:8181/v3/api-docs");
   expect(docs.status()).toBe(200);
   const spec = (await docs.json()) as { paths: Record<string, Record<string, unknown>> };
   const paths = Object.keys(spec.paths);
