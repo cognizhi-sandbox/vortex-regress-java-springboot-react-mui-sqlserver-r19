@@ -23,3 +23,4 @@ AC-1..AC-19 covered by the tests named in tdd-test-result.md; acceptance suites 
 - `(cd backend && ./mvnw -B -q test)`: pass. `cd frontend && npm run typecheck && npm run lint && npm test`: pass (99 tests). `npm run format:check`: pass. `npm run test:e2e`: pass. `npm run test:acceptance` and `:e2e` for review-entries: pass except disputed tests.
 
 CODE-REVIEW: self-review — a sub-agent was not run to save time; checked the diff for bound parameters (procedure and view queries use named parameters, sort is allowlisted), role checks on the server, 403 before 400 ordering, and unused code; noted audit-user deviation above.
+- Merge-gate return 1 (landing-page e2e failed in CI, likely a cold Vite start loading the grid and chart with the landing page): the grid and chart now load lazily after the Review page shell (`ReviewEntriesPage.parts.tsx`).

@@ -164,3 +164,17 @@ export function retryAfterSignIn(failures: number, error: unknown): boolean {
 export function retryOnlyAfter401(failures: number, error: unknown): boolean {
   return error instanceof ApiError && error.status === 401 && failures < 2;
 }
+
+/** "2026-12-18" as `Fri 18 Dec 2026` (or without the weekday and year when `short`). */
+export function formatDay(day: string, short = false): string {
+  const [y, m, d] = day.split("-").map(Number);
+  const text = new Date(y ?? 0, (m ?? 1) - 1, d ?? 1)
+    .toLocaleDateString(
+      "en-GB",
+      short
+        ? { day: "numeric", month: "short" }
+        : { weekday: "short", day: "numeric", month: "short", year: "numeric" },
+    )
+    .replace(",", "");
+  return text;
+}
