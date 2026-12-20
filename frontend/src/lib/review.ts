@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { ApiError, apiFetch } from "./api";
+
 /** One row of GET /api/entries. */
 export const entryRowSchema = z.object({
   id: z.number(),
@@ -42,36 +44,68 @@ export interface EntriesQuery {
   everyone: boolean;
 }
 
-export async function fetchEntries(query: EntriesQuery): Promise<EntriesPage> {
-  void query;
-  throw new Error("VortexNotImplemented");
+/** The server's refusal as an error naming the status. */
+async function checked(res: Response, what: string): Promise<Response> {
+  if (!res.ok) throw new ApiError(`${what} (HTTP ${String(res.status)}).`, res.status);
+  return res;
 }
 
+/** One page of the entries list: the signed-in user's, or everyone's for an Admin. */
+export async function fetchEntries(query: EntriesQuery): Promise<EntriesPage> {
+  const params = new URLSearchParams({
+    page: String(query.page),
+    size: String(query.size),
+    sort: `${query.sortField},${query.sortDir}`,
+  });
+  if (query.everyone) params.set("scope", "everyone");
+  const res = await checked(
+    await apiFetch(`entries?${params.toString()}`),
+    "Entries could not be read",
+  );
+  return entriesPageSchema.parse(await res.json());
+}
+
+/** The chart's totals for the range, from the database view, with the holidays inside it. */
 export async function fetchDailyTotals(
   from: string,
   to: string,
   everyone: boolean,
 ): Promise<DailyTotals> {
-  void from;
-  void to;
-  void everyone;
-  throw new Error("VortexNotImplemented");
+  const params = new URLSearchParams({ from, to });
+  if (everyone) params.set("scope", "everyone");
+  const res = await checked(
+    await apiFetch(`entries/daily-totals?${params.toString()}`),
+    "Daily totals could not be read",
+  );
+  return dailyTotalsSchema.parse(await res.json());
 }
 
+/** Locks the week that starts on `monday` (an Admin only; a lock cannot be undone). */
 export async function lockWeek(monday: string): Promise<void> {
-  void monday;
-  throw new Error("VortexNotImplemented");
+  await checked(
+    await apiFetch(`weeks/${monday}/lock`, { method: "POST" }),
+    "The week could not be locked",
+  );
 }
 
-/** The ISO date of the Monday of the week holding `iso`. */
-export function mondayOf(iso: string): string {
-  void iso;
-  throw new Error("VortexNotImplemented");
+function parts(iso: string): Date {
+  const [y, m, d] = iso.split("-").map(Number);
+  return new Date(Date.UTC(y ?? 0, (m ?? 1) - 1, d ?? 1));
+}
+
+function isoOf(date: Date): string {
+  return date.toISOString().slice(0, 10);
 }
 
 /** `iso` plus `days` days, as an ISO date. */
-export function addDays(iso: string, days: number): string {
-  void iso;
-  void days;
-  throw new Error("VortexNotImplemented");
+export function addDays(day: string, days: number): string {
+  const d = parts(day);
+  d.setUTCDate(d.getUTCDate() + days);
+  return isoOf(d);
+}
+
+/** The ISO date of the Monday of the week holding `day`. */
+export function mondayOf(day: string): string {
+  const weekday = parts(day).getUTCDay();
+  return addDays(day, -((weekday + 6) % 7));
 }

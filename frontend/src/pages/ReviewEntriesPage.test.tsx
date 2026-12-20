@@ -44,10 +44,21 @@ interface World {
   entriesStatus?: () => number;
 }
 
+function urlString(input: Parameters<typeof fetch>[0]): string {
+  if (typeof input === "string") return input;
+  return input instanceof URL ? input.href : input.url;
+}
+
+function rowOf(text: string): HTMLElement {
+  const el = screen.getByText(text).closest<HTMLElement>("[role=row]");
+  if (el === null) throw new Error(`no row holds ${text}`);
+  return el;
+}
+
 function install(world: World = {}) {
   const calls: URL[] = [];
   const spy = vi.fn<typeof fetch>((input, init) => {
-    const url = new URL(String(input), "http://x");
+    const url = new URL(urlString(input), "http://x");
     calls.push(url);
     const json = (body: unknown, status = 200) =>
       Promise.resolve(new Response(JSON.stringify(body), { status }));
@@ -121,10 +132,12 @@ describe("ReviewEntriesPage", () => {
     const { calls } = install({
       entries: (url) => {
         const dir = url.searchParams.get("sort");
-        const rows = [row(1, 5, "five"), row(2, 2, "two"), row(3, 8, "eight")];
-        if (dir === "hours,asc") return [rows[1], rows[0], rows[2]] as Row[];
-        if (dir === "hours,desc") return [rows[2], rows[0], rows[1]] as Row[];
-        return rows;
+        const five = row(1, 5, "five");
+        const two = row(2, 2, "two");
+        const eight = row(3, 8, "eight");
+        if (dir === "hours,asc") return [two, five, eight];
+        if (dir === "hours,desc") return [eight, five, two];
+        return [five, two, eight];
       },
     });
     renderPage();
@@ -151,8 +164,8 @@ describe("ReviewEntriesPage", () => {
     install({ entries: () => [row(1, 2, "shut", { locked: true }), row(2, 2, "free")] });
     renderPage();
     await screen.findByText("shut");
-    const shut = screen.getByText("shut").closest("[role=row]") as HTMLElement;
-    const free = screen.getByText("free").closest("[role=row]") as HTMLElement;
+    const shut = rowOf("shut");
+    const free = rowOf("free");
     expect(within(shut).getByText("Locked")).toBeTruthy();
     expect(within(free).queryByText("Locked")).toBeNull();
   });
@@ -164,7 +177,7 @@ describe("ReviewEntriesPage", () => {
     await waitFor(() => {
       expect(calls.some((u) => u.pathname.endsWith("/api/me"))).toBe(true);
     });
-    expect(screen.queryByLabelText("Everyone’s entries")).toBeNull();
+    expect(screen.queryByLabelText("Everyone's entries")).toBeNull();
     expect(screen.queryByRole("button", { name: /lock a week/i })).toBeNull();
   });
 
@@ -176,7 +189,7 @@ describe("ReviewEntriesPage", () => {
     });
     renderPage();
     await screen.findByText("mine");
-    fireEvent.click(await screen.findByRole("switch", { name: "Everyone’s entries" }));
+    fireEvent.click(await screen.findByRole("switch", { name: "Everyone's entries" }));
     expect(await screen.findByText("theirs")).toBeTruthy();
     expect(
       calls.some(
@@ -193,7 +206,7 @@ describe("ReviewEntriesPage", () => {
     });
     renderPage();
     await screen.findByText("mine");
-    const toggle = await screen.findByRole("switch", { name: "Everyone’s entries" });
+    const toggle = await screen.findByRole("switch", { name: "Everyone's entries" });
     fireEvent.click(toggle);
     await screen.findByText("theirs");
     fireEvent.click(toggle);
@@ -229,8 +242,8 @@ describe("ReviewEntriesPage", () => {
       }),
     });
     renderPage();
-    const status = await screen.findByRole("status");
-    expect(status.textContent).toContain("Holiday marks are unavailable");
+    const note = await screen.findByText("Holiday marks are unavailable");
+    expect(note.closest('[role="status"]')).not.toBeNull();
     expect(screen.getByRole("img", { name: /bar chart of total hours per day/i })).toBeTruthy();
     expect(screen.queryByTestId("error-frame")).toBeNull();
   });
@@ -246,7 +259,7 @@ describe("ReviewEntriesPage", () => {
     await waitFor(() => {
       expect(calls.some((u) => /\/weeks\/\d{4}-\d{2}-\d{2}\/lock$/.test(u.pathname))).toBe(true);
     });
-    const post = spy.mock.calls.find(([u]) => String(u).includes("/weeks/"));
+    const post = spy.mock.calls.find(([u]) => urlString(u).includes("/weeks/"));
     expect(post?.[1]?.method).toBe("POST");
   });
 

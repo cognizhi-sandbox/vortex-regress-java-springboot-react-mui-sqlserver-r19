@@ -11,6 +11,7 @@ import { retryUnlessRefused, type AuthConfig } from "./lib/api";
 import { AccountPage } from "./pages/AccountPage";
 import { LandingPage } from "./pages/LandingPage";
 import { RecordTimeEntryPage } from "./pages/RecordTimeEntryPage";
+import { ReviewEntriesPage } from "./pages/ReviewEntriesPage";
 import { theme } from "./theme";
 
 const queryClient = new QueryClient({
@@ -24,6 +25,7 @@ const router = createBrowserRouter(
       children: [
         { path: "/", element: <LandingPage /> },
         { path: "/record-time-entry", element: <RecordTimeEntryPage /> },
+        { path: "/review-entries", element: <ReviewEntriesPage /> },
         { path: "/account", element: <AccountPage /> },
         {
           path: "*",

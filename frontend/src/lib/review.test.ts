@@ -18,8 +18,13 @@ function stub(body: unknown, status = 200) {
   return spy;
 }
 
+function firstUrl(spy: ReturnType<typeof stub>): string {
+  const arg = spy.mock.calls[0]?.[0];
+  return typeof arg === "string" ? arg : "";
+}
+
 function urlOf(spy: ReturnType<typeof stub>): URL {
-  return new URL(String(spy.mock.calls[0]?.[0]), "http://x");
+  return new URL(firstUrl(spy), "http://x");
 }
 
 describe("review api", () => {
@@ -76,7 +81,7 @@ describe("review api", () => {
   it("locks a week with a POST", async () => {
     const spy = stub({}, 201);
     await lockWeek("2026-12-14");
-    expect(String(spy.mock.calls[0]?.[0])).toMatch(/weeks\/2026-12-14\/lock$/);
+    expect(firstUrl(spy)).toMatch(/weeks\/2026-12-14\/lock$/);
     expect(spy.mock.calls[0]?.[1]?.method).toBe("POST");
   });
 
