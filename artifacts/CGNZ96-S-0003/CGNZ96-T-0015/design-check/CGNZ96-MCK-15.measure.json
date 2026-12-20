@@ -1,0 +1,1515 @@
+{
+  "key": "CGNZ96-MCK-15",
+  "mockup": "artifacts/CGNZ96-S-0003/design/mockup-review-entries-reader-own-entries.html",
+  "url": "http://localhost:5181/review-entries",
+  "width": 1440,
+  "at": "2026-12-20T01:46:51.754Z",
+  "pixelDifference": 0.1036,
+  "pageHeights": {
+    "mockup": 900,
+    "built": 1148
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "system-ui": "loaded",
+      "Arial": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "builtNotLoaded": [
+      "ui-monospace"
+    ]
+  },
+  "differences": [
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "box",
+      "mockup": "215x56",
+      "built": "215x48"
+    },
+    {
+      "kind": "missing",
+      "text": "Workspace",
+      "mockup": "div at 12,72"
+    },
+    {
+      "kind": "style",
+      "text": "Home",
+      "prop": "size",
+      "mockup": "14px",
+      "built": "16px"
+    },
+    {
+      "kind": "style",
+      "text": "Home",
+      "prop": "weight",
+      "mockup": "500",
+      "built": "400"
+    },
+    {
+      "kind": "style",
+      "text": "Home",
+      "prop": "position",
+      "mockup": "12,104",
+      "built": "12,60"
+    },
+    {
+      "kind": "style",
+      "text": "Record time entry",
+      "prop": "weight",
+      "mockup": "500",
+      "built": "600"
+    },
+    {
+      "kind": "style",
+      "text": "Record time entry",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(255, 255, 255)"
+    },
+    {
+      "kind": "style",
+      "text": "Record time entry",
+      "prop": "background",
+      "mockup": "rgb(255, 255, 255)",
+      "built": "rgb(30, 90, 168)"
+    },
+    {
+      "kind": "style",
+      "text": "Record time entry",
+      "prop": "box",
+      "mockup": "215x40",
+      "built": "140x37"
+    },
+    {
+      "kind": "style",
+      "text": "Record time entry",
+      "prop": "position",
+      "mockup": "12,146",
+      "built": "1268,80"
+    },
+    {
+      "kind": "style",
+      "text": "Review entries",
+      "prop": "size",
+      "mockup": "14px",
+      "built": "16px"
+    },
+    {
+      "kind": "style",
+      "text": "Review entries",
+      "prop": "weight",
+      "mockup": "500",
+      "built": "400"
+    },
+    {
+      "kind": "style",
+      "text": "Review entries",
+      "prop": "position",
+      "mockup": "12,188",
+      "built": "12,144"
+    },
+    {
+      "kind": "style",
+      "text": "Account",
+      "prop": "weight",
+      "mockup": "500",
+      "built": "600"
+    },
+    {
+      "kind": "style",
+      "text": "Account",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "Account",
+      "prop": "box",
+      "mockup": "215x40",
+      "built": "64x37"
+    },
+    {
+      "kind": "style",
+      "text": "Account",
+      "prop": "position",
+      "mockup": "12,842",
+      "built": "1277,9"
+    },
+    {
+      "kind": "missing",
+      "text": "/",
+      "mockup": "span at 301,19"
+    },
+    {
+      "kind": "missing",
+      "text": "DW",
+      "mockup": "span at 1155,12"
+    },
+    {
+      "kind": "missing",
+      "text": "Dana Whitfield",
+      "mockup": "div at 1197,11"
+    },
+    {
+      "kind": "missing",
+      "text": "Reader",
+      "mockup": "div at 1197,29"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(30, 90, 168)"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "box",
+      "mockup": "112x36",
+      "built": "66x37"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "position",
+      "mockup": "1304,10",
+      "built": "1350,9"
+    },
+    {
+      "kind": "style",
+      "text": "Your entries newest first, and your total hours per day.",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "Hours per day",
+      "prop": "box",
+      "mockup": "342x22",
+      "built": "205x24"
+    },
+    {
+      "kind": "missing",
+      "text": "Mon 23 Nov – Sat 19 Dec 2026 · public holidays for South Africa",
+      "mockup": "div at 293,200"
+    },
+    {
+      "kind": "style",
+      "text": "Your hours",
+      "prop": "position",
+      "mockup": "1207,177",
+      "built": "1312,187"
+    },
+    {
+      "kind": "missing",
+      "text": "Public holiday",
+      "mockup": "span at 1298,177"
+    },
+    {
+      "kind": "style",
+      "text": "0",
+      "prop": "font",
+      "mockup": "ui-monospace",
+      "built": "system-ui"
+    },
+    {
+      "kind": "style",
+      "text": "0",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "0",
+      "prop": "box",
+      "mockup": "36x17",
+      "built": "7x16"
+    },
+    {
+      "kind": "style",
+      "text": "0",
+      "prop": "position",
+      "mockup": "293,404",
+      "built": "343,442"
+    },
+    {
+      "kind": "style",
+      "text": "3",
+      "prop": "font",
+      "mockup": "ui-monospace",
+      "built": "system-ui"
+    },
+    {
+      "kind": "style",
+      "text": "3",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "3",
+      "prop": "box",
+      "mockup": "36x17",
+      "built": "7x16"
+    },
+    {
+      "kind": "style",
+      "text": "3",
+      "prop": "position",
+      "mockup": "293,359",
+      "built": "733,457"
+    },
+    {
+      "kind": "style",
+      "text": "6",
+      "prop": "font",
+      "mockup": "ui-monospace",
+      "built": "system-ui"
+    },
+    {
+      "kind": "style",
+      "text": "6",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "6",
+      "prop": "box",
+      "mockup": "36x17",
+      "built": "7x16"
+    },
+    {
+      "kind": "style",
+      "text": "6",
+      "prop": "position",
+      "mockup": "293,315",
+      "built": "841,457"
+    },
+    {
+      "kind": "style",
+      "text": "9",
+      "prop": "font",
+      "mockup": "ui-monospace",
+      "built": "system-ui"
+    },
+    {
+      "kind": "style",
+      "text": "9",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "9",
+      "prop": "box",
+      "mockup": "36x17",
+      "built": "7x16"
+    },
+    {
+      "kind": "style",
+      "text": "9",
+      "prop": "position",
+      "mockup": "293,270",
+      "built": "949,457"
+    },
+    {
+      "kind": "style",
+      "text": "12",
+      "prop": "font",
+      "mockup": "ui-monospace",
+      "built": "system-ui"
+    },
+    {
+      "kind": "style",
+      "text": "12",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "12",
+      "prop": "box",
+      "mockup": "36x17",
+      "built": "14x16"
+    },
+    {
+      "kind": "style",
+      "text": "12",
+      "prop": "position",
+      "mockup": "293,225",
+      "built": "1054,457"
+    },
+    {
+      "kind": "missing",
+      "text": "Day of Reconciliation",
+      "mockup": "span at 1186,240"
+    },
+    {
+      "kind": "style",
+      "text": "23",
+      "prop": "font",
+      "mockup": "ui-monospace",
+      "built": "system-ui"
+    },
+    {
+      "kind": "style",
+      "text": "23",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "23",
+      "prop": "box",
+      "mockup": "39x17",
+      "built": "14x16"
+    },
+    {
+      "kind": "style",
+      "text": "23",
+      "prop": "position",
+      "mockup": "337,420",
+      "built": "369,457"
+    },
+    {
+      "kind": "style",
+      "text": "24",
+      "prop": "font",
+      "mockup": "ui-monospace",
+      "built": "system-ui"
+    },
+    {
+      "kind": "style",
+      "text": "24",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "24",
+      "prop": "box",
+      "mockup": "39x17",
+      "built": "14x16"
+    },
+    {
+      "kind": "style",
+      "text": "24",
+      "prop": "position",
+      "mockup": "376,420",
+      "built": "405,457"
+    },
+    {
+      "kind": "style",
+      "text": "25",
+      "prop": "font",
+      "mockup": "ui-monospace",
+      "built": "system-ui"
+    },
+    {
+      "kind": "style",
+      "text": "25",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "25",
+      "prop": "box",
+      "mockup": "39x17",
+      "built": "14x16"
+    },
+    {
+      "kind": "style",
+      "text": "25",
+      "prop": "position",
+      "mockup": "415,420",
+      "built": "441,457"
+    },
+    {
+      "kind": "style",
+      "text": "26",
+      "prop": "font",
+      "mockup": "ui-monospace",
+      "built": "system-ui"
+    },
+    {
+      "kind": "style",
+      "text": "26",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "26",
+      "prop": "box",
+      "mockup": "39x17",
+      "built": "14x16"
+    },
+    {
+      "kind": "style",
+      "text": "26",
+      "prop": "position",
+      "mockup": "454,420",
+      "built": "477,457"
+    },
+    {
+      "kind": "style",
+      "text": "27",
+      "prop": "font",
+      "mockup": "ui-monospace",
+      "built": "system-ui"
+    },
+    {
+      "kind": "style",
+      "text": "27",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "27",
+      "prop": "box",
+      "mockup": "39x17",
+      "built": "14x16"
+    },
+    {
+      "kind": "style",
+      "text": "27",
+      "prop": "position",
+      "mockup": "493,420",
+      "built": "513,457"
+    },
+    {
+      "kind": "style",
+      "text": "28",
+      "prop": "font",
+      "mockup": "ui-monospace",
+      "built": "system-ui"
+    },
+    {
+      "kind": "style",
+      "text": "28",
+      "prop": "color",
+      "mockup": "rgb(154, 163, 175)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "28",
+      "prop": "box",
+      "mockup": "39x17",
+      "built": "14x16"
+    },
+    {
+      "kind": "style",
+      "text": "28",
+      "prop": "position",
+      "mockup": "531,420",
+      "built": "549,457"
+    },
+    {
+      "kind": "style",
+      "text": "29",
+      "prop": "font",
+      "mockup": "ui-monospace",
+      "built": "system-ui"
+    },
+    {
+      "kind": "style",
+      "text": "29",
+      "prop": "color",
+      "mockup": "rgb(154, 163, 175)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "29",
+      "prop": "box",
+      "mockup": "39x17",
+      "built": "14x16"
+    },
+    {
+      "kind": "style",
+      "text": "29",
+      "prop": "position",
+      "mockup": "570,420",
+      "built": "585,457"
+    },
+    {
+      "kind": "style",
+      "text": "30",
+      "prop": "font",
+      "mockup": "ui-monospace",
+      "built": "system-ui"
+    },
+    {
+      "kind": "style",
+      "text": "30",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "30",
+      "prop": "box",
+      "mockup": "39x17",
+      "built": "14x16"
+    },
+    {
+      "kind": "style",
+      "text": "30",
+      "prop": "position",
+      "mockup": "609,420",
+      "built": "621,457"
+    },
+    {
+      "kind": "style",
+      "text": "1",
+      "prop": "font",
+      "mockup": "ui-monospace",
+      "built": "system-ui"
+    },
+    {
+      "kind": "style",
+      "text": "1",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "1",
+      "prop": "box",
+      "mockup": "39x17",
+      "built": "7x16"
+    },
+    {
+      "kind": "style",
+      "text": "1",
+      "prop": "position",
+      "mockup": "648,420",
+      "built": "661,457"
+    },
+    {
+      "kind": "style",
+      "text": "2",
+      "prop": "font",
+      "mockup": "ui-monospace",
+      "built": "system-ui"
+    },
+    {
+      "kind": "style",
+      "text": "2",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "2",
+      "prop": "box",
+      "mockup": "39x17",
+      "built": "7x16"
+    },
+    {
+      "kind": "style",
+      "text": "2",
+      "prop": "position",
+      "mockup": "687,420",
+      "built": "697,457"
+    },
+    {
+      "kind": "style",
+      "text": "4",
+      "prop": "font",
+      "mockup": "ui-monospace",
+      "built": "system-ui"
+    },
+    {
+      "kind": "style",
+      "text": "4",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "4",
+      "prop": "box",
+      "mockup": "39x17",
+      "built": "7x16"
+    },
+    {
+      "kind": "style",
+      "text": "4",
+      "prop": "position",
+      "mockup": "765,420",
+      "built": "769,457"
+    },
+    {
+      "kind": "style",
+      "text": "5",
+      "prop": "font",
+      "mockup": "ui-monospace",
+      "built": "system-ui"
+    },
+    {
+      "kind": "style",
+      "text": "5",
+      "prop": "color",
+      "mockup": "rgb(154, 163, 175)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "5",
+      "prop": "box",
+      "mockup": "39x17",
+      "built": "7x16"
+    },
+    {
+      "kind": "style",
+      "text": "5",
+      "prop": "position",
+      "mockup": "804,420",
+      "built": "805,457"
+    },
+    {
+      "kind": "style",
+      "text": "7",
+      "prop": "font",
+      "mockup": "ui-monospace",
+      "built": "system-ui"
+    },
+    {
+      "kind": "style",
+      "text": "7",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "7",
+      "prop": "box",
+      "mockup": "39x17",
+      "built": "7x16"
+    },
+    {
+      "kind": "style",
+      "text": "7",
+      "prop": "position",
+      "mockup": "881,420",
+      "built": "877,457"
+    },
+    {
+      "kind": "style",
+      "text": "8",
+      "prop": "font",
+      "mockup": "ui-monospace",
+      "built": "system-ui"
+    },
+    {
+      "kind": "style",
+      "text": "8",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "8",
+      "prop": "box",
+      "mockup": "39x17",
+      "built": "7x16"
+    },
+    {
+      "kind": "style",
+      "text": "8",
+      "prop": "position",
+      "mockup": "920,420",
+      "built": "913,457"
+    },
+    {
+      "kind": "style",
+      "text": "10",
+      "prop": "font",
+      "mockup": "ui-monospace",
+      "built": "system-ui"
+    },
+    {
+      "kind": "style",
+      "text": "10",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "10",
+      "prop": "box",
+      "mockup": "39x17",
+      "built": "14x16"
+    },
+    {
+      "kind": "style",
+      "text": "10",
+      "prop": "position",
+      "mockup": "998,420",
+      "built": "981,457"
+    },
+    {
+      "kind": "style",
+      "text": "11",
+      "prop": "font",
+      "mockup": "ui-monospace",
+      "built": "system-ui"
+    },
+    {
+      "kind": "style",
+      "text": "11",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "11",
+      "prop": "box",
+      "mockup": "39x17",
+      "built": "14x16"
+    },
+    {
+      "kind": "style",
+      "text": "11",
+      "prop": "position",
+      "mockup": "1037,420",
+      "built": "1017,457"
+    },
+    {
+      "kind": "style",
+      "text": "13",
+      "prop": "font",
+      "mockup": "ui-monospace",
+      "built": "system-ui"
+    },
+    {
+      "kind": "style",
+      "text": "13",
+      "prop": "color",
+      "mockup": "rgb(154, 163, 175)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "13",
+      "prop": "box",
+      "mockup": "39x17",
+      "built": "14x16"
+    },
+    {
+      "kind": "style",
+      "text": "13",
+      "prop": "position",
+      "mockup": "1115,420",
+      "built": "1090,457"
+    },
+    {
+      "kind": "style",
+      "text": "14",
+      "prop": "font",
+      "mockup": "ui-monospace",
+      "built": "system-ui"
+    },
+    {
+      "kind": "style",
+      "text": "14",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "14",
+      "prop": "box",
+      "mockup": "39x17",
+      "built": "14x16"
+    },
+    {
+      "kind": "style",
+      "text": "14",
+      "prop": "position",
+      "mockup": "1154,420",
+      "built": "1126,457"
+    },
+    {
+      "kind": "style",
+      "text": "15",
+      "prop": "font",
+      "mockup": "ui-monospace",
+      "built": "system-ui"
+    },
+    {
+      "kind": "style",
+      "text": "15",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "15",
+      "prop": "box",
+      "mockup": "39x17",
+      "built": "14x16"
+    },
+    {
+      "kind": "style",
+      "text": "15",
+      "prop": "position",
+      "mockup": "1193,420",
+      "built": "1162,457"
+    },
+    {
+      "kind": "style",
+      "text": "16",
+      "prop": "font",
+      "mockup": "ui-monospace",
+      "built": "system-ui"
+    },
+    {
+      "kind": "style",
+      "text": "16",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "16",
+      "prop": "box",
+      "mockup": "39x17",
+      "built": "14x16"
+    },
+    {
+      "kind": "style",
+      "text": "16",
+      "prop": "position",
+      "mockup": "1231,420",
+      "built": "1198,457"
+    },
+    {
+      "kind": "style",
+      "text": "17",
+      "prop": "font",
+      "mockup": "ui-monospace",
+      "built": "system-ui"
+    },
+    {
+      "kind": "style",
+      "text": "17",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "17",
+      "prop": "box",
+      "mockup": "39x17",
+      "built": "14x16"
+    },
+    {
+      "kind": "style",
+      "text": "17",
+      "prop": "position",
+      "mockup": "1270,420",
+      "built": "1234,457"
+    },
+    {
+      "kind": "style",
+      "text": "18",
+      "prop": "font",
+      "mockup": "ui-monospace",
+      "built": "system-ui"
+    },
+    {
+      "kind": "style",
+      "text": "18",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "18",
+      "prop": "box",
+      "mockup": "39x17",
+      "built": "14x16"
+    },
+    {
+      "kind": "style",
+      "text": "18",
+      "prop": "position",
+      "mockup": "1309,420",
+      "built": "1270,457"
+    },
+    {
+      "kind": "style",
+      "text": "19",
+      "prop": "font",
+      "mockup": "ui-monospace",
+      "built": "system-ui"
+    },
+    {
+      "kind": "style",
+      "text": "19",
+      "prop": "color",
+      "mockup": "rgb(154, 163, 175)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "19",
+      "prop": "box",
+      "mockup": "39x17",
+      "built": "14x16"
+    },
+    {
+      "kind": "style",
+      "text": "19",
+      "prop": "position",
+      "mockup": "1348,420",
+      "built": "1306,457"
+    },
+    {
+      "kind": "style",
+      "text": "Your entries",
+      "prop": "box",
+      "mockup": "334x22",
+      "built": "1094x24"
+    },
+    {
+      "kind": "style",
+      "text": "Your entries",
+      "prop": "position",
+      "mockup": "293,487",
+      "built": "293,545"
+    },
+    {
+      "kind": "missing",
+      "text": "48 entries · entries in a locked week can’t be added or changed",
+      "mockup": "div at 293,509"
+    },
+    {
+      "kind": "style",
+      "text": "Date",
+      "prop": "size",
+      "mockup": "12px",
+      "built": "14px"
+    },
+    {
+      "kind": "style",
+      "text": "Date",
+      "prop": "weight",
+      "mockup": "600",
+      "built": "500"
+    },
+    {
+      "kind": "style",
+      "text": "Date",
+      "prop": "radius",
+      "mockup": "4px",
+      "built": "0px"
+    },
+    {
+      "kind": "style",
+      "text": "Date",
+      "prop": "position",
+      "mockup": "293,551",
+      "built": "283,622"
+    },
+    {
+      "kind": "style",
+      "text": "Hours",
+      "prop": "size",
+      "mockup": "12px",
+      "built": "14px"
+    },
+    {
+      "kind": "style",
+      "text": "Hours",
+      "prop": "weight",
+      "mockup": "600",
+      "built": "500"
+    },
+    {
+      "kind": "style",
+      "text": "Hours",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "Hours",
+      "prop": "radius",
+      "mockup": "4px",
+      "built": "0px"
+    },
+    {
+      "kind": "style",
+      "text": "Hours",
+      "prop": "position",
+      "mockup": "537,551",
+      "built": "527,622"
+    },
+    {
+      "kind": "style",
+      "text": "Note",
+      "prop": "size",
+      "mockup": "12px",
+      "built": "14px"
+    },
+    {
+      "kind": "style",
+      "text": "Note",
+      "prop": "weight",
+      "mockup": "600",
+      "built": "500"
+    },
+    {
+      "kind": "style",
+      "text": "Note",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "Note",
+      "prop": "box",
+      "mockup": "624x40",
+      "built": "29x18"
+    },
+    {
+      "kind": "style",
+      "text": "Note",
+      "prop": "position",
+      "mockup": "608,540",
+      "built": "583,622"
+    },
+    {
+      "kind": "style",
+      "text": "Status",
+      "prop": "size",
+      "mockup": "12px",
+      "built": "14px"
+    },
+    {
+      "kind": "style",
+      "text": "Status",
+      "prop": "weight",
+      "mockup": "600",
+      "built": "500"
+    },
+    {
+      "kind": "style",
+      "text": "Status",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "Status",
+      "prop": "box",
+      "mockup": "175x40",
+      "built": "40x18"
+    },
+    {
+      "kind": "style",
+      "text": "Status",
+      "prop": "position",
+      "mockup": "1232,540",
+      "built": "1297,622"
+    },
+    {
+      "kind": "style",
+      "text": "Fri 18 Dec 2026",
+      "prop": "box",
+      "mockup": "202x40",
+      "built": "190x52"
+    },
+    {
+      "kind": "style",
+      "text": "Fri 18 Dec 2026",
+      "prop": "position",
+      "mockup": "273,580",
+      "built": "273,764"
+    },
+    {
+      "kind": "style",
+      "text": "4.5 h",
+      "prop": "box",
+      "mockup": "133x40",
+      "built": "110x52"
+    },
+    {
+      "kind": "style",
+      "text": "4.5 h",
+      "prop": "position",
+      "mockup": "475,580",
+      "built": "463,712"
+    },
+    {
+      "kind": "style",
+      "text": "Sprint review prep and demo notes",
+      "prop": "box",
+      "mockup": "624x40",
+      "built": "714x52"
+    },
+    {
+      "kind": "style",
+      "text": "Sprint review prep and demo notes",
+      "prop": "position",
+      "mockup": "608,580",
+      "built": "573,712"
+    },
+    {
+      "kind": "style",
+      "text": "3 h",
+      "prop": "box",
+      "mockup": "133x40",
+      "built": "110x52"
+    },
+    {
+      "kind": "style",
+      "text": "3 h",
+      "prop": "position",
+      "mockup": "475,620",
+      "built": "463,660"
+    },
+    {
+      "kind": "style",
+      "text": "Client call — Harbour Freight onboarding",
+      "prop": "box",
+      "mockup": "624x40",
+      "built": "714x52"
+    },
+    {
+      "kind": "style",
+      "text": "Client call — Harbour Freight onboarding",
+      "prop": "position",
+      "mockup": "608,620",
+      "built": "573,660"
+    },
+    {
+      "kind": "missing",
+      "text": "Thu 17 Dec 2026",
+      "mockup": "td at 273,660"
+    },
+    {
+      "kind": "style",
+      "text": "8 h",
+      "prop": "box",
+      "mockup": "133x40",
+      "built": "110x52"
+    },
+    {
+      "kind": "style",
+      "text": "8 h",
+      "prop": "position",
+      "mockup": "475,660",
+      "built": "463,764"
+    },
+    {
+      "kind": "style",
+      "text": "Payroll export mapping and unit tests",
+      "prop": "box",
+      "mockup": "624x40",
+      "built": "714x52"
+    },
+    {
+      "kind": "style",
+      "text": "Payroll export mapping and unit tests",
+      "prop": "position",
+      "mockup": "608,660",
+      "built": "573,764"
+    },
+    {
+      "kind": "style",
+      "text": "Tue 15 Dec 2026",
+      "prop": "box",
+      "mockup": "202x40",
+      "built": "190x52"
+    },
+    {
+      "kind": "style",
+      "text": "Tue 15 Dec 2026",
+      "prop": "position",
+      "mockup": "273,700",
+      "built": "273,868"
+    },
+    {
+      "kind": "style",
+      "text": "7.5 h",
+      "prop": "box",
+      "mockup": "133x40",
+      "built": "110x52"
+    },
+    {
+      "kind": "style",
+      "text": "7.5 h",
+      "prop": "position",
+      "mockup": "475,700",
+      "built": "463,816"
+    },
+    {
+      "kind": "missing",
+      "text": "Code review and pairing with Sipho",
+      "mockup": "td at 608,700"
+    },
+    {
+      "kind": "missing",
+      "text": "Mon 14 Dec 2026",
+      "mockup": "td at 273,740"
+    },
+    {
+      "kind": "style",
+      "text": "6 h",
+      "prop": "box",
+      "mockup": "133x40",
+      "built": "110x52"
+    },
+    {
+      "kind": "style",
+      "text": "6 h",
+      "prop": "position",
+      "mockup": "475,740",
+      "built": "463,920"
+    },
+    {
+      "kind": "style",
+      "text": "Release planning for January",
+      "prop": "box",
+      "mockup": "624x40",
+      "built": "714x52"
+    },
+    {
+      "kind": "style",
+      "text": "Release planning for January",
+      "prop": "position",
+      "mockup": "608,740",
+      "built": "573,920"
+    },
+    {
+      "kind": "style",
+      "text": "2 h",
+      "prop": "box",
+      "mockup": "133x40",
+      "built": "110x52"
+    },
+    {
+      "kind": "style",
+      "text": "2 h",
+      "prop": "position",
+      "mockup": "475,780",
+      "built": "463,868"
+    },
+    {
+      "kind": "style",
+      "text": "No note",
+      "prop": "color",
+      "mockup": "rgb(154, 163, 175)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "No note",
+      "prop": "position",
+      "mockup": "628,791",
+      "built": "583,886"
+    },
+    {
+      "kind": "style",
+      "text": "Fri 11 Dec 2026",
+      "prop": "box",
+      "mockup": "202x40",
+      "built": "190x52"
+    },
+    {
+      "kind": "style",
+      "text": "Fri 11 Dec 2026",
+      "prop": "position",
+      "mockup": "273,820",
+      "built": "273,972"
+    },
+    {
+      "kind": "style",
+      "text": "Team retro and backlog grooming",
+      "prop": "box",
+      "mockup": "624x40",
+      "built": "714x52"
+    },
+    {
+      "kind": "style",
+      "text": "Team retro and backlog grooming",
+      "prop": "position",
+      "mockup": "608,820",
+      "built": "573,972"
+    },
+    {
+      "kind": "missing",
+      "text": "Locked",
+      "mockup": "span at 1252,827"
+    },
+    {
+      "kind": "missing",
+      "text": "Thu 10 Dec 2026",
+      "mockup": "td at 273,860"
+    },
+    {
+      "kind": "missing",
+      "text": "7 h",
+      "mockup": "td at 475,860"
+    },
+    {
+      "kind": "missing",
+      "text": "Invoice reconciliation fixes",
+      "mockup": "td at 608,860"
+    },
+    {
+      "kind": "missing",
+      "text": "Wed 9 Dec 2026",
+      "mockup": "td at 273,900"
+    },
+    {
+      "kind": "missing",
+      "text": "9 h",
+      "mockup": "td at 475,900"
+    },
+    {
+      "kind": "missing",
+      "text": "Month-end close support",
+      "mockup": "td at 608,900"
+    },
+    {
+      "kind": "missing",
+      "text": "Rows per page",
+      "mockup": "span at 1087,955"
+    },
+    {
+      "kind": "missing",
+      "text": "1–25 of 48",
+      "mockup": "span at 1247,955"
+    },
+    {
+      "kind": "missing",
+      "text": "Previous page",
+      "mockup": "button at 1331,948"
+    },
+    {
+      "kind": "missing",
+      "text": "Next page",
+      "mockup": "button at 1363,948"
+    },
+    {
+      "kind": "missing",
+      "text": "Signed in with Microsoft",
+      "mockup": "span at 353,1036"
+    },
+    {
+      "kind": "style",
+      "text": "Need help? Contact your administrator",
+      "prop": "position",
+      "mockup": "1206,1036",
+      "built": "1206,1116"
+    },
+    {
+      "kind": "extra",
+      "text": "Record a time entry",
+      "built": "a at 12,102"
+    },
+    {
+      "kind": "extra",
+      "text": "Mon 23 Nov 2026 – Sun 20 Dec 2026",
+      "built": "span at 293,200"
+    },
+    {
+      "kind": "extra",
+      "text": "Holiday marks are unavailable",
+      "built": "div at 343,241"
+    },
+    {
+      "kind": "extra",
+      "text": "20",
+      "built": "tspan at 1342,457"
+    },
+    {
+      "kind": "extra",
+      "text": "7 entries · entries in a locked week can’t be added or changed",
+      "built": "span at 293,572"
+    },
+    {
+      "kind": "extra",
+      "text": "Sort Date in ascending order",
+      "built": "button at 314,617"
+    },
+    {
+      "kind": "extra",
+      "text": "Sat 19 Dec 2026",
+      "built": "div at 273,660"
+    },
+    {
+      "kind": "extra",
+      "text": "Wed 16 Dec 2026",
+      "built": "div at 273,816"
+    },
+    {
+      "kind": "extra",
+      "text": "Code review and pairing",
+      "built": "div at 573,816"
+    },
+    {
+      "kind": "extra",
+      "text": "Rows per page:",
+      "built": "p at 1069,1040"
+    },
+    {
+      "kind": "extra",
+      "text": "1–7 of 7",
+      "built": "p at 1252,1040"
+    },
+    {
+      "kind": "extra",
+      "text": "Go to previous page",
+      "built": "button at 1325,1030"
+    },
+    {
+      "kind": "extra",
+      "text": "Go to next page",
+      "built": "button at 1365,1030"
+    }
+  ]
+}

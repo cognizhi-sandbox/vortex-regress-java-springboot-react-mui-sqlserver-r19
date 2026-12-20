@@ -172,8 +172,9 @@ function Chart({ from, to, everyone }: { from: string; to: string; everyone: boo
               {
                 scaleType: "band",
                 data: days,
-                valueFormatter: (day: string) => formatDay(day, true),
-                tickLabelInterval: (_value: string, index: number) => index % 7 === 0,
+                valueFormatter: (day: string, ctx: { location: string }) =>
+                  ctx.location === "tick" ? String(Number(day.slice(8))) : formatDay(day, true),
+                tickLabelInterval: () => true,
                 colorMap: {
                   type: "ordinal",
                   values: days,
