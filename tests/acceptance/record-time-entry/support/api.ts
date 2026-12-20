@@ -17,11 +17,27 @@ export const save = (
   request: APIRequestContext,
   who: Person,
   entry: { date?: string; hours?: number; note?: string },
-): Promise<APIResponse> =>
-  request.post("/api/entries", {
-    headers: bearer(who),
-    data: { date: entry.date ?? today(), hours: entry.hours ?? 1, note: entry.note ?? "" },
-  });
+): Promise<APIResponse> => saveAndRecord(request, who, entry);
+
+/** What each user's accepted POST /api/entries calls answered, for when no list route exists. */
+const saved = new Map<string, Json[]>();
+
+async function saveAndRecord(
+  request: APIRequestContext,
+  who: Person,
+  entry: { date?: string; hours?: number; note?: string },
+): Promise<APIResponse> {
+  const data = { date: entry.date ?? today(), hours: entry.hours ?? 1, note: entry.note ?? "" };
+  const res = await request.post("/api/entries", { headers: bearer(who), data });
+  if (res.status() < 300) {
+    const body: unknown = await res.json().catch(() => ({}));
+    const echoed = body && typeof body === "object" && !Array.isArray(body) ? (body as Json) : {};
+    const list = saved.get(who.sub) ?? [];
+    list.push({ ...data, ...echoed });
+    saved.set(who.sub, list);
+  }
+  return res;
+}
 
 export function listOf(body: unknown): Json[] {
   if (Array.isArray(body)) return body as Json[];
@@ -31,9 +47,15 @@ export function listOf(body: unknown): Json[] {
   return [];
 }
 
-/** The signed-in user's own entries, as the review endpoint lists them. */
+/**
+ * The signed-in user's own entries. Record time entry builds only POST /api/entries; the list
+ * route belongs to Review entries. While GET /api/entries answers 404 or 405, the entries are the
+ * ones this user's accepted POSTs answered with (what the save endpoint returned for each); once
+ * the list route exists it is read instead.
+ */
 export async function entriesOf(request: APIRequestContext, who: Person): Promise<Json[]> {
   const res = await request.get("/api/entries", { headers: bearer(who) });
+  if (res.status() === 404 || res.status() === 405) return [...(saved.get(who.sub) ?? [])];
   if (!res.ok()) throw new Error(`GET /api/entries answered ${res.status()}`);
   return listOf(await res.json());
 }

@@ -50,3 +50,13 @@ Performance (PERF-001): the target for `POST /api/entries` is p95 at most 300 ms
 ### Stack choices
 
 Spring Boot 4.2.0, Spring Data JPA 4.2.0 and Hibernate 7.4.15.Final over SQL Server 2022; Hibernate Validator for the rules; Spring Security 7.2.0 resource server; Micrometer and Actuator for health and the metric; React Hook Form 7.93.0 with Zod 4.6.7. Tests: JUnit with `@WebMvcTest`, WireMock for Notification, `@SpringBootTest` on the throwaway database for the trigger, Vitest, Playwright.
+
+## Planning notes (CGNZ96-T-0005)
+
+Phases, in one FEATURE (CGNZ96-T-0006): 1 data model, 2 backend (save endpoint, Notification client, observability), 3 frontend form. Test-harness phase: JUnit (`@SpringBootTest` throwaway for the trigger, `@WebMvcTest` per role, WireMock for Notification), Vitest, one Playwright spec; the locked acceptance suite is never edited. CI phase: none needed, `.github/workflows/ci.yml` already runs on `vortex/**` pushes and pull requests.
+
+## Spec discrepancies
+
+- D1: locked acceptance cases read entries back through `GET /api/entries`, built by change `cgnz96-i-0003-review-entries`; the 14 cases that do are deferred to it.
+- D2: this design names `X-Request-Id` / `requestId`; the code has `TraceIdFilter` (`traceparent`, `X-Trace-Id`, MDC `trace.id`). Reuse it; problem details carry `traceId`.
+- D3: the note trigger is `AFTER INSERT, UPDATE`, as the existing sample trigger, not `INSTEAD OF`.

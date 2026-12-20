@@ -1,0 +1,357 @@
+{
+  "key": "CGNZ96-MCK-13",
+  "mockup": "artifacts/CGNZ96-S-0002/design/mockup-record-time-entry-saved-confirmation.html",
+  "url": "http://localhost:5181/record-time-entry",
+  "width": 1440,
+  "at": "2026-12-19T20:38:48.719Z",
+  "pixelDifference": 0.0701,
+  "pageHeights": {
+    "mockup": 900,
+    "built": 900
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back",
+      "Arial": "loaded"
+    },
+    "builtNotLoaded": [
+      "ui-monospace"
+    ]
+  },
+  "differences": [
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "box",
+      "mockup": "215x56",
+      "built": "215x48"
+    },
+    {
+      "kind": "missing",
+      "text": "Workspace",
+      "mockup": "div at 12,72"
+    },
+    {
+      "kind": "style",
+      "text": "Home",
+      "prop": "size",
+      "mockup": "14px",
+      "built": "16px"
+    },
+    {
+      "kind": "style",
+      "text": "Home",
+      "prop": "weight",
+      "mockup": "500",
+      "built": "400"
+    },
+    {
+      "kind": "style",
+      "text": "Home",
+      "prop": "position",
+      "mockup": "12,104",
+      "built": "12,60"
+    },
+    {
+      "kind": "style",
+      "text": "Record time entry",
+      "prop": "size",
+      "mockup": "14px",
+      "built": "24px"
+    },
+    {
+      "kind": "style",
+      "text": "Record time entry",
+      "prop": "weight",
+      "mockup": "500",
+      "built": "600"
+    },
+    {
+      "kind": "style",
+      "text": "Record time entry",
+      "prop": "color",
+      "mockup": "rgb(255, 255, 255)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "Record time entry",
+      "prop": "background",
+      "mockup": "rgb(30, 90, 168)",
+      "built": "rgb(246, 248, 251)"
+    },
+    {
+      "kind": "style",
+      "text": "Record time entry",
+      "prop": "radius",
+      "mockup": "8px",
+      "built": "0px"
+    },
+    {
+      "kind": "style",
+      "text": "Record time entry",
+      "prop": "box",
+      "mockup": "215x40",
+      "built": "335x28"
+    },
+    {
+      "kind": "style",
+      "text": "Record time entry",
+      "prop": "position",
+      "mockup": "12,146",
+      "built": "272,80"
+    },
+    {
+      "kind": "style",
+      "text": "Review entries",
+      "prop": "size",
+      "mockup": "14px",
+      "built": "16px"
+    },
+    {
+      "kind": "style",
+      "text": "Review entries",
+      "prop": "weight",
+      "mockup": "500",
+      "built": "400"
+    },
+    {
+      "kind": "style",
+      "text": "Review entries",
+      "prop": "position",
+      "mockup": "12,188",
+      "built": "12,144"
+    },
+    {
+      "kind": "style",
+      "text": "Account",
+      "prop": "weight",
+      "mockup": "500",
+      "built": "600"
+    },
+    {
+      "kind": "style",
+      "text": "Account",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "Account",
+      "prop": "box",
+      "mockup": "215x40",
+      "built": "64x37"
+    },
+    {
+      "kind": "style",
+      "text": "Account",
+      "prop": "position",
+      "mockup": "12,842",
+      "built": "1277,9"
+    },
+    {
+      "kind": "missing",
+      "text": "/",
+      "mockup": "span at 301,19"
+    },
+    {
+      "kind": "missing",
+      "text": "DW",
+      "mockup": "span at 1155,12"
+    },
+    {
+      "kind": "missing",
+      "text": "Dana Whitfield",
+      "mockup": "div at 1197,11"
+    },
+    {
+      "kind": "missing",
+      "text": "Reader",
+      "mockup": "div at 1197,29"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(30, 90, 168)"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "box",
+      "mockup": "112x36",
+      "built": "66x37"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "position",
+      "mockup": "1304,10",
+      "built": "1350,9"
+    },
+    {
+      "kind": "style",
+      "text": "Log the hours you worked on a date, with a short note.",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "Date",
+      "prop": "position",
+      "mockup": "346,227",
+      "built": "347,216"
+    },
+    {
+      "kind": "style",
+      "text": "Fri 18 Dec 2026",
+      "prop": "position",
+      "mockup": "398,227",
+      "built": "399,216"
+    },
+    {
+      "kind": "style",
+      "text": "Hours",
+      "prop": "position",
+      "mockup": "346,252",
+      "built": "347,240"
+    },
+    {
+      "kind": "style",
+      "text": "7.50 hours",
+      "prop": "position",
+      "mockup": "398,252",
+      "built": "399,240"
+    },
+    {
+      "kind": "style",
+      "text": "Note",
+      "prop": "position",
+      "mockup": "346,277",
+      "built": "347,264"
+    },
+    {
+      "kind": "style",
+      "text": "Sprint review and backlog grooming for the billing team",
+      "prop": "position",
+      "mockup": "398,277",
+      "built": "399,264"
+    },
+    {
+      "kind": "style",
+      "text": "The form is clear for your next entry. See it in Review entries",
+      "prop": "position",
+      "mockup": "346,306",
+      "built": "347,292"
+    },
+    {
+      "kind": "style",
+      "text": "See it in Review entries",
+      "prop": "position",
+      "mockup": "571,308",
+      "built": "572,293"
+    },
+    {
+      "kind": "style",
+      "text": "Dismiss confirmation",
+      "prop": "font",
+      "mockup": "system-ui",
+      "built": "Arial"
+    },
+    {
+      "kind": "style",
+      "text": "Dismiss confirmation",
+      "prop": "size",
+      "mockup": "14px",
+      "built": "18px"
+    },
+    {
+      "kind": "style",
+      "text": "Dismiss confirmation",
+      "prop": "weight",
+      "mockup": "600",
+      "built": "400"
+    },
+    {
+      "kind": "style",
+      "text": "Dismiss confirmation",
+      "prop": "radius",
+      "mockup": "8px",
+      "built": "50%"
+    },
+    {
+      "kind": "style",
+      "text": "Dismiss confirmation",
+      "prop": "position",
+      "mockup": "990,198",
+      "built": "1001,191"
+    },
+    {
+      "kind": "style",
+      "text": "Today or earlier",
+      "prop": "position",
+      "mockup": "297,430",
+      "built": "297,416"
+    },
+    {
+      "kind": "style",
+      "text": "More than 0, up to 24",
+      "prop": "position",
+      "mockup": "680,430",
+      "built": "680,416"
+    },
+    {
+      "kind": "style",
+      "text": "Note (optional)",
+      "prop": "position",
+      "mockup": "297,464",
+      "built": "297,452"
+    },
+    {
+      "kind": "style",
+      "text": "(optional)",
+      "prop": "position",
+      "mockup": "325,465",
+      "built": "325,453"
+    },
+    {
+      "kind": "style",
+      "text": "Save",
+      "prop": "position",
+      "mockup": "297,687",
+      "built": "297,675"
+    },
+    {
+      "kind": "style",
+      "text": "Saved entries appear in Review entries straight away.",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "Saved entries appear in Review entries straight away.",
+      "prop": "position",
+      "mockup": "405,696",
+      "built": "405,683"
+    },
+    {
+      "kind": "missing",
+      "text": "Signed in with Microsoft",
+      "mockup": "span at 353,868"
+    },
+    {
+      "kind": "extra",
+      "text": "Record a time entry",
+      "built": "a at 12,102"
+    }
+  ]
+}

@@ -8,6 +8,7 @@
   "jsonReporter": { "fileName": "reports/mutation/mutation.json" },
   "htmlReporter": { "fileName": "reports/mutation/mutation.html" },
   "tempDirName": ".stryker-tmp",
+  "inPlace": true,
   "ignorers": ["presentation"],
   "plugins": ["@stryker-mutator/*", "./stryker-presentation-ignorer.mjs"]
 }
