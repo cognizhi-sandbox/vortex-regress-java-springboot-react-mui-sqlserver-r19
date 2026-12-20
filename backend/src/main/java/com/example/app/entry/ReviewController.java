@@ -1,7 +1,10 @@
 package com.example.app.entry;
 
 import java.time.LocalDate;
+import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.oauth2.jwt.Jwt;
@@ -10,14 +13,21 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.format.annotation.DateTimeFormat;
 
 /** The review endpoints: the entries list, the chart's totals and the week lock. */
 @RestController
 public class ReviewController {
 
+  private final EntryQueryService entries;
+  private final DailyTotalsService totals;
+  private final LockedWeekService locks;
+
   public ReviewController(
-      EntryQueryService entries, DailyTotalsService totals, LockedWeekService locks) {}
+      EntryQueryService entries, DailyTotalsService totals, LockedWeekService locks) {
+    this.entries = entries;
+    this.totals = totals;
+    this.locks = locks;
+  }
 
   @GetMapping("/api/entries")
   @PreAuthorize("hasAnyRole('Admin','Reader')")
@@ -27,7 +37,7 @@ public class ReviewController {
       @RequestParam(required = false) String sort,
       @RequestParam(required = false) String scope,
       Authentication auth) {
-    throw new IllegalStateException("VortexNotImplemented");
+    return entries.list(auth.getName(), everyone(scope, auth), page, size, sort);
   }
 
   @GetMapping("/api/entries/daily-totals")
@@ -39,7 +49,8 @@ public class ReviewController {
       @RequestParam(defaultValue = "50") int size,
       @RequestParam(required = false) String scope,
       Authentication auth) {
-    throw new IllegalStateException("VortexNotImplemented");
+    String country = auth.getPrincipal() instanceof Jwt jwt ? jwt.getClaimAsString("country") : null;
+    return totals.get(auth.getName(), everyone(scope, auth), from, to, page, size, country);
   }
 
   @PostMapping("/api/weeks/{weekStart}/lock")
@@ -47,6 +58,18 @@ public class ReviewController {
   public ResponseEntity<Void> lock(
       @PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate weekStart,
       Authentication auth) {
-    throw new IllegalStateException("VortexNotImplemented");
+    locks.lock(weekStart, auth.getName());
+    return ResponseEntity.status(HttpStatus.CREATED).build();
+  }
+
+  /** scope=everyone is for an Admin only; any other value but "own" is refused. */
+  private static boolean everyone(String scope, Authentication auth) {
+    if (scope == null || scope.isBlank() || "own".equals(scope)) return false;
+    if (!"everyone".equals(scope)) {
+      throw new ApiProblemException(HttpStatus.BAD_REQUEST, "scope must be own or everyone.");
+    }
+    boolean admin = auth.getAuthorities().stream().anyMatch(a -> "ROLE_Admin".equals(a.getAuthority()));
+    if (!admin) throw new AccessDeniedException("Only an Admin may see everyone's entries.");
+    return true;
   }
 }

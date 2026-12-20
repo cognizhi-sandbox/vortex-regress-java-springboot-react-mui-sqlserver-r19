@@ -17,20 +17,26 @@ public class TimeEntryService {
   private final TimeEntryRepository entries;
   private final Counter saved;
   private final NotificationClient notifications;
+  private final LockedWeekService locks;
   private final ExecutorService background = Executors.newVirtualThreadPerTaskExecutor();
 
   public TimeEntryService(
-      TimeEntryRepository entries, MeterRegistry meters, NotificationClient notifications) {
+      TimeEntryRepository entries,
+      MeterRegistry meters,
+      NotificationClient notifications,
+      LockedWeekService locks) {
     this.entries = entries;
+    this.locks = locks;
     this.notifications = notifications;
     this.saved = Counter.builder("entries.saved").description("Time entries saved").register(meters);
   }
 
   /**
-   * Stores the entry (the repository's save commits), counts and logs it, then tells Notification
+   * Refuses a date in a locked week, stores the entry (the repository's save commits), counts and logs it, then tells Notification
    * in the background: its latency and failures never reach the caller.
    */
   public EntryView save(String userId, SaveEntryRequest request) {
+    locks.assertOpen(request.date());
     TimeEntry stored =
         entries.save(new TimeEntry(userId, request.date(), request.hours(), request.note()));
     saved.increment();

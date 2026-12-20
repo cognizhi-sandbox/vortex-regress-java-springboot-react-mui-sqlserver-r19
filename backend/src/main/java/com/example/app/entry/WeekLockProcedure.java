@@ -14,6 +14,9 @@ public class WeekLockProcedure {
 
   @Transactional
   public void call(LocalDate weekStart, String lockedBy) {
-    throw new IllegalStateException("VortexNotImplemented");
+    em.createNativeQuery("EXEC {h-schema}lock_week :weekStart, :lockedBy")
+        .setParameter("weekStart", weekStart)
+        .setParameter("lockedBy", lockedBy)
+        .executeUpdate();
   }
 }

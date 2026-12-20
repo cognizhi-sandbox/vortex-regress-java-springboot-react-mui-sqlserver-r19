@@ -7,7 +7,11 @@ import jakarta.persistence.Table;
 import java.time.Instant;
 import java.time.LocalDate;
 
-/** A locked week: its Monday, the Admin who locked it and when. */
+/**
+ * A locked week: its Monday, the Admin who locked it and when. Rows are written by the stored
+ * procedure lock_week and never deleted. Changing this class changes the schema: regenerate
+ * db/schema.sql.
+ */
 @Entity
 @Table(name = "locked_week")
 public class LockedWeek {
@@ -25,14 +29,14 @@ public class LockedWeek {
   protected LockedWeek() {}
 
   public LocalDate getWeekStart() {
-    throw new IllegalStateException("VortexNotImplemented");
+    return weekStart;
   }
 
   public String getLockedBy() {
-    throw new IllegalStateException("VortexNotImplemented");
+    return lockedBy;
   }
 
   public Instant getLockedAt() {
-    throw new IllegalStateException("VortexNotImplemented");
+    return lockedAt;
   }
 }

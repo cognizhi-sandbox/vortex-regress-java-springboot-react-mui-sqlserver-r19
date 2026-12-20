@@ -12,8 +12,4 @@ public record EntryRow(
     BigDecimal hours,
     String note,
     Instant createdAt,
-    boolean locked) {
-  public EntryRow {
-    throw new IllegalStateException("VortexNotImplemented");
-  }
-}
+    boolean locked) {}

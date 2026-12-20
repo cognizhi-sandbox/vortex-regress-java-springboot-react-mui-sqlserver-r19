@@ -4,14 +4,10 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.repository.Repository;
 
-/** Reads time entries for the review list. */
+/** Reads time entries for the review list; the order and page come from the caller's Pageable. */
 public interface EntryListRepository extends Repository<TimeEntry, Long> {
 
-  default Page<TimeEntry> findByUserId(String userId, Pageable pageable) {
-    throw new IllegalStateException("VortexNotImplemented");
-  }
+  Page<TimeEntry> findByUserId(String userId, Pageable pageable);
 
-  default Page<TimeEntry> findAll(Pageable pageable) {
-    throw new IllegalStateException("VortexNotImplemented");
-  }
+  Page<TimeEntry> findAll(Pageable pageable);
 }
