@@ -18,7 +18,7 @@ function backendProxy(): Plugin {
       const base = config.base ?? "/";
       const root = base.endsWith("/") ? base : `${base}/`;
       const proxy = Object.fromEntries(
-        ["api", "actuator"].map((name) => {
+        ["api", "actuator", "v3"].map((name) => {
           const prefix = `${root}${name}/`;
           return [
             prefix,

@@ -7,7 +7,8 @@ import { createBrowserRouter, RouterProvider } from "react-router";
 import { SignInProvider } from "./auth/session";
 import { AppShell } from "./components/AppShell";
 import { EmptyFrame } from "./components/EmptyFrame";
-import { retryUnlessRefused, type AuthConfig } from "./lib/api";
+import { type AuthConfig } from "./lib/api";
+import { retryAfterSignIn } from "./lib/review";
 import { AccountPage } from "./pages/AccountPage";
 import { LandingPage } from "./pages/LandingPage";
 import { RecordTimeEntryPage } from "./pages/RecordTimeEntryPage";
@@ -15,7 +16,7 @@ import { ReviewEntriesPage } from "./pages/ReviewEntriesPage";
 import { theme } from "./theme";
 
 const queryClient = new QueryClient({
-  defaultOptions: { queries: { retry: retryUnlessRefused } },
+  defaultOptions: { queries: { retry: retryAfterSignIn } },
 });
 
 const router = createBrowserRouter(

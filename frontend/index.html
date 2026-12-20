@@ -7,6 +7,10 @@
   </head>
   <body>
     <div id="root"></div>
+    <!-- Starts reading the sign-in settings at once, while the scripts load (lib/api.ts uses it). -->
+    <script>
+      window.earlyAuthConfig = fetch("%BASE_URL%api/auth-config");
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

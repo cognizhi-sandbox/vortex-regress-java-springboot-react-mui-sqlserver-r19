@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { ApiError, apiFetch } from "./api";
+import { ApiError, apiFetch, retryUnlessRefused } from "./api";
 
 /** One row of GET /api/entries. */
 export const entryRowSchema = z.object({
@@ -108,4 +108,14 @@ export function addDays(day: string, days: number): string {
 export function mondayOf(day: string): string {
   const weekday = parts(day).getUTCDay();
   return addDays(day, -((weekday + 6) % 7));
+}
+
+/**
+ * TanStack Query's retry rule for the review page: a 401 is tried twice more, because the first
+ * calls after a sign-in can reach the API before it has the identity provider's keys, and a
+ * second try then succeeds; a 403 and other errors follow the app's usual rule.
+ */
+export function retryAfterSignIn(failures: number, error: unknown): boolean {
+  if (error instanceof ApiError && error.status === 401) return failures < 2;
+  return retryUnlessRefused(failures, error);
 }

@@ -43,14 +43,19 @@ public class ReviewController {
   @GetMapping("/api/entries/daily-totals")
   @PreAuthorize("hasAnyRole('Admin','Reader')")
   public DailyTotalsResponse dailyTotals(
-      @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
-      @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to,
+      @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
+      @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to,
       @RequestParam(defaultValue = "0") int page,
       @RequestParam(defaultValue = "50") int size,
       @RequestParam(required = false) String scope,
       Authentication auth) {
+    // The scope is judged first, so a refused caller learns nothing else about the request.
+    boolean everyone = everyone(scope, auth);
+    if (from == null || to == null) {
+      throw new ApiProblemException(HttpStatus.BAD_REQUEST, "from and to are required.");
+    }
     String country = auth.getPrincipal() instanceof Jwt jwt ? jwt.getClaimAsString("country") : null;
-    return totals.get(auth.getName(), everyone(scope, auth), from, to, page, size, country);
+    return totals.get(auth.getName(), everyone, from, to, page, size, country);
   }
 
   @PostMapping("/api/weeks/{weekStart}/lock")
