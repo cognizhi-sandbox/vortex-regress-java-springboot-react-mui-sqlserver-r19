@@ -116,7 +116,11 @@ test("[CGNZ96-C-0012] turning Everyone's entries off shows only the Admin's own 
   await expect(page.getByRole("grid")).toContainText("c12-other");
   const totals = page.waitForResponse((r) => /daily-totals/.test(r.url()) && !/everyone/.test(r.url()) && r.ok());
   await toggle.uncheck();
-  await totals;
+  const body = JSON.stringify(await (await totals).json());
+  // The Admin's own day total is 1 hour; all users together would be 3.
+  expect(body).toContain("2026-12-08");
+  expect(body).toMatch(/\b1(\.0)?\b/);
+  expect(body).not.toMatch(/\b3(\.0)?\b/);
   await expect(page.getByRole("grid")).toContainText("c12-admin");
   await expect(page.getByRole("grid")).not.toContainText("c12-other");
 });
