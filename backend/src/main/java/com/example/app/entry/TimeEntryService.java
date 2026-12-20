@@ -17,11 +17,16 @@ public class TimeEntryService {
   private final TimeEntryRepository entries;
   private final Counter saved;
   private final NotificationClient notifications;
+  private final LockedWeekService locks;
   private final ExecutorService background = Executors.newVirtualThreadPerTaskExecutor();
 
   public TimeEntryService(
-      TimeEntryRepository entries, MeterRegistry meters, NotificationClient notifications) {
+      TimeEntryRepository entries,
+      MeterRegistry meters,
+      NotificationClient notifications,
+      LockedWeekService locks) {
     this.entries = entries;
+    this.locks = locks;
     this.notifications = notifications;
     this.saved = Counter.builder("entries.saved").description("Time entries saved").register(meters);
   }

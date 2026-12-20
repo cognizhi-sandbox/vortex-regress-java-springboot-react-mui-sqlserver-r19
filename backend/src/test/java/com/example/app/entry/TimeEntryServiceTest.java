@@ -24,7 +24,8 @@ class TimeEntryServiceTest {
   private final TimeEntryRepository repo = Mockito.mock(TimeEntryRepository.class);
   private final NotificationClient notifications = Mockito.mock(NotificationClient.class);
   private final SimpleMeterRegistry meters = new SimpleMeterRegistry();
-  private final TimeEntryService service = new TimeEntryService(repo, meters, notifications);
+  private final LockedWeekService locks = Mockito.mock(LockedWeekService.class);
+  private final TimeEntryService service = new TimeEntryService(repo, meters, notifications, locks);
 
   private TimeEntryServiceTest() {
     given(repo.save(any()))
@@ -65,5 +66,22 @@ class TimeEntryServiceTest {
     assertThat(view.hours()).isEqualByComparingTo("2.5");
     assertThat(view.userId()).isEqualTo("user-1");
     verify(notifications, timeout(2000)).send("user-1", "42");
+  }
+
+  @Test
+  @DisplayName("[CGNZ96-C-0022] a save dated in a locked week is refused and nothing is stored")
+  void refusesALockedWeek() {
+    org.mockito.Mockito.doThrow(new WeekLockedException()).when(locks).assertOpen(LocalDate.of(2026, 12, 1));
+    org.assertj.core.api.Assertions.assertThatThrownBy(this::saveOne).isInstanceOf(WeekLockedException.class);
+    verify(repo, org.mockito.Mockito.never()).save(any());
+  }
+
+  @Test
+  @DisplayName("[CGNZ96-C-0046] the entry is saved and answered when Notification fails")
+  void survivesNotificationFailing() {
+    org.mockito.Mockito.doThrow(new IllegalStateException("down")).when(notifications).send(any(), any());
+    EntryView view = saveOne();
+    assertThat(view.id()).isEqualTo(42L);
+    verify(repo).save(any());
   }
 }

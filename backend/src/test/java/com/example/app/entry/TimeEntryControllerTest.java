@@ -116,4 +116,68 @@ class TimeEntryControllerTest {
         .hasStatus(HttpStatus.CREATED);
     assertThat(post(issuer.token("Reader"), body(today(), "0.01", null))).hasStatus(HttpStatus.CREATED);
   }
+
+  private void rejected(String body) {
+    assertThat(post(issuer.token("Reader"), body))
+        .hasStatus(HttpStatus.BAD_REQUEST)
+        .hasContentType(MediaType.APPLICATION_PROBLEM_JSON);
+    verify(service, never()).save(any(), any());
+  }
+
+  private void accepted(String body) {
+    given(service.save(eq("user-1"), any()))
+        .willReturn(new EntryView(1, "u", LocalDate.now(), BigDecimal.ONE, null, Instant.now()));
+    assertThat(post(issuer.token("Reader"), body)).hasStatus(HttpStatus.CREATED);
+  }
+
+  @Test
+  @DisplayName("[CGNZ96-C-0031] hours 0 and 24.5 are rejected as problem details")
+  void rejectsHoursOutOfRange() {
+    rejected(body(today(), "0", null));
+    rejected(body(today(), "24.5", null));
+  }
+
+  @Test
+  @DisplayName("[CGNZ96-C-0032] a future date is rejected")
+  void rejectsAFutureDate() {
+    rejected(body(LocalDate.now().plusDays(1).toString(), "1", null));
+  }
+
+  @Test
+  @DisplayName("[CGNZ96-C-0033] 24 hours today is accepted")
+  void accepts24HoursToday() {
+    accepted(body(today(), "24", null));
+  }
+
+  @Test
+  @DisplayName("[CGNZ96-C-0037] a save with no token answers 401")
+  void answers401WithNoToken() {
+    assertThat(post(null, body(today(), "1", null))).hasStatus(HttpStatus.UNAUTHORIZED);
+    verify(service, never()).save(any(), any());
+  }
+
+  @Test
+  @DisplayName("[CGNZ96-C-0040] an empty note is accepted")
+  void acceptsAnEmptyNote() {
+    accepted(body(today(), "1", ""));
+  }
+
+  @Test
+  @DisplayName("[CGNZ96-C-0041] a 501-character note is rejected")
+  void rejects501Characters() {
+    rejected(body(today(), "1", "x".repeat(501)));
+  }
+
+  @Test
+  @DisplayName("[CGNZ96-C-0042] a 500-character note is accepted")
+  void accepts500Characters() {
+    accepted(body(today(), "1", "x".repeat(500)));
+  }
+
+  @Test
+  @DisplayName("[CGNZ96-C-0026] DELETE on an entry is refused")
+  void refusesDelete() {
+    var res = mvc.delete().uri("/api/entries/1").header("Authorization", "Bearer " + issuer.token("Admin"));
+    assertThat(res.exchange().getResponse().getStatus()).isIn(404, 405);
+  }
 }
