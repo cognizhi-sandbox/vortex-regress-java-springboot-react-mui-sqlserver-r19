@@ -1,0 +1,693 @@
+{
+  "key": "CGNZ96-MCK-18",
+  "mockup": "artifacts/CGNZ96-S-0003/design/mockup-review-entries-empty-load-error-and-holi.html",
+  "url": "http://localhost:5181/review-entries",
+  "width": 1440,
+  "at": "2026-12-20T02:32:50.086Z",
+  "pixelDifference": 0.0653,
+  "pageHeights": {
+    "mockup": 900,
+    "built": 900
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "system-ui": "loaded",
+      "Arial": "loaded"
+    },
+    "builtNotLoaded": []
+  },
+  "differences": [
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "box",
+      "mockup": "215x56",
+      "built": "215x48"
+    },
+    {
+      "kind": "missing",
+      "text": "Workspace",
+      "mockup": "div at 12,72"
+    },
+    {
+      "kind": "style",
+      "text": "Home",
+      "prop": "size",
+      "mockup": "14px",
+      "built": "16px"
+    },
+    {
+      "kind": "style",
+      "text": "Home",
+      "prop": "weight",
+      "mockup": "500",
+      "built": "400"
+    },
+    {
+      "kind": "style",
+      "text": "Home",
+      "prop": "position",
+      "mockup": "12,104",
+      "built": "12,60"
+    },
+    {
+      "kind": "style",
+      "text": "Record time entry",
+      "prop": "weight",
+      "mockup": "500",
+      "built": "600"
+    },
+    {
+      "kind": "style",
+      "text": "Record time entry",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(255, 255, 255)"
+    },
+    {
+      "kind": "style",
+      "text": "Record time entry",
+      "prop": "background",
+      "mockup": "rgb(255, 255, 255)",
+      "built": "rgb(30, 90, 168)"
+    },
+    {
+      "kind": "style",
+      "text": "Record time entry",
+      "prop": "box",
+      "mockup": "215x40",
+      "built": "140x37"
+    },
+    {
+      "kind": "style",
+      "text": "Record time entry",
+      "prop": "position",
+      "mockup": "12,146",
+      "built": "1268,80"
+    },
+    {
+      "kind": "style",
+      "text": "Review entries",
+      "prop": "size",
+      "mockup": "14px",
+      "built": "16px"
+    },
+    {
+      "kind": "style",
+      "text": "Review entries",
+      "prop": "weight",
+      "mockup": "500",
+      "built": "400"
+    },
+    {
+      "kind": "style",
+      "text": "Review entries",
+      "prop": "position",
+      "mockup": "12,188",
+      "built": "12,144"
+    },
+    {
+      "kind": "style",
+      "text": "Account",
+      "prop": "weight",
+      "mockup": "500",
+      "built": "600"
+    },
+    {
+      "kind": "style",
+      "text": "Account",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "Account",
+      "prop": "box",
+      "mockup": "215x40",
+      "built": "64x37"
+    },
+    {
+      "kind": "style",
+      "text": "Account",
+      "prop": "position",
+      "mockup": "12,842",
+      "built": "1277,9"
+    },
+    {
+      "kind": "missing",
+      "text": "/",
+      "mockup": "span at 301,19"
+    },
+    {
+      "kind": "missing",
+      "text": "DW",
+      "mockup": "span at 1155,12"
+    },
+    {
+      "kind": "missing",
+      "text": "Dana Whitfield",
+      "mockup": "div at 1197,11"
+    },
+    {
+      "kind": "missing",
+      "text": "Reader",
+      "mockup": "div at 1197,29"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(30, 90, 168)"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "box",
+      "mockup": "112x36",
+      "built": "66x37"
+    },
+    {
+      "kind": "style",
+      "text": "Sign out",
+      "prop": "position",
+      "mockup": "1304,10",
+      "built": "1350,9"
+    },
+    {
+      "kind": "style",
+      "text": "Your entries newest first, and your total hours per day.",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "missing",
+      "text": "State No entries yet",
+      "mockup": "div at 272,160"
+    },
+    {
+      "kind": "missing",
+      "text": "State",
+      "mockup": "span at 272,160"
+    },
+    {
+      "kind": "style",
+      "text": "No time entries yet",
+      "prop": "size",
+      "mockup": "16px",
+      "built": "18px"
+    },
+    {
+      "kind": "style",
+      "text": "No time entries yet",
+      "prop": "box",
+      "mockup": "133x24",
+      "built": "150x22"
+    },
+    {
+      "kind": "style",
+      "text": "No time entries yet",
+      "prop": "position",
+      "mockup": "388,368",
+      "built": "765,709"
+    },
+    {
+      "kind": "style",
+      "text": "Entries you record show here newest first, with your hours per day on a chart.",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "Entries you record show here newest first, with your hours per day on a chart.",
+      "prop": "box",
+      "mockup": "300x42",
+      "built": "473x20"
+    },
+    {
+      "kind": "style",
+      "text": "Entries you record show here newest first, with your hours per day on a chart.",
+      "prop": "position",
+      "mockup": "305,398",
+      "built": "603,738"
+    },
+    {
+      "kind": "missing",
+      "text": "State Entries couldn’t load",
+      "mockup": "div at 657,160"
+    },
+    {
+      "kind": "missing",
+      "text": "Your entries couldn’t load",
+      "mockup": "h2 at 751,352"
+    },
+    {
+      "kind": "missing",
+      "text": "Something went wrong on our side. Nothing you saved is lost — try again.",
+      "mockup": "p at 690,382"
+    },
+    {
+      "kind": "missing",
+      "text": "Retry",
+      "mockup": "button at 795,444"
+    },
+    {
+      "kind": "missing",
+      "text": "Request ID 7f3c9a2e-41b8",
+      "mockup": "div at 768,496"
+    },
+    {
+      "kind": "missing",
+      "text": "State Holidays unavailable",
+      "mockup": "div at 1043,160"
+    },
+    {
+      "kind": "style",
+      "text": "Hours per day",
+      "prop": "box",
+      "mockup": "170x22",
+      "built": "205x24"
+    },
+    {
+      "kind": "style",
+      "text": "Hours per day",
+      "prop": "position",
+      "mockup": "1064,207",
+      "built": "293,173"
+    },
+    {
+      "kind": "missing",
+      "text": "Mon 23 Nov – Sat 19 Dec 2026",
+      "mockup": "div at 1064,230"
+    },
+    {
+      "kind": "missing",
+      "text": "Public holidays couldn’t be loaded, so none are marked. Your hours are up to date.",
+      "mockup": "span at 1100,268"
+    },
+    {
+      "kind": "missing",
+      "text": "0",
+      "mockup": "span at 1062,514"
+    },
+    {
+      "kind": "style",
+      "text": "3",
+      "prop": "font",
+      "mockup": "ui-monospace",
+      "built": "system-ui"
+    },
+    {
+      "kind": "style",
+      "text": "3",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "3",
+      "prop": "box",
+      "mockup": "24x17",
+      "built": "7x16"
+    },
+    {
+      "kind": "style",
+      "text": "3",
+      "prop": "position",
+      "mockup": "1062,464",
+      "built": "733,457"
+    },
+    {
+      "kind": "style",
+      "text": "6",
+      "prop": "font",
+      "mockup": "ui-monospace",
+      "built": "system-ui"
+    },
+    {
+      "kind": "style",
+      "text": "6",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "6",
+      "prop": "box",
+      "mockup": "24x17",
+      "built": "7x16"
+    },
+    {
+      "kind": "style",
+      "text": "6",
+      "prop": "position",
+      "mockup": "1062,415",
+      "built": "841,457"
+    },
+    {
+      "kind": "style",
+      "text": "9",
+      "prop": "font",
+      "mockup": "ui-monospace",
+      "built": "system-ui"
+    },
+    {
+      "kind": "style",
+      "text": "9",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "9",
+      "prop": "box",
+      "mockup": "24x17",
+      "built": "7x16"
+    },
+    {
+      "kind": "style",
+      "text": "9",
+      "prop": "position",
+      "mockup": "1062,365",
+      "built": "949,457"
+    },
+    {
+      "kind": "style",
+      "text": "12",
+      "prop": "font",
+      "mockup": "ui-monospace",
+      "built": "system-ui"
+    },
+    {
+      "kind": "style",
+      "text": "12",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "12",
+      "prop": "position",
+      "mockup": "1062,315",
+      "built": "1054,457"
+    },
+    {
+      "kind": "style",
+      "text": "23",
+      "prop": "font",
+      "mockup": "ui-monospace",
+      "built": "system-ui"
+    },
+    {
+      "kind": "style",
+      "text": "23",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "23",
+      "prop": "position",
+      "mockup": "1092,530",
+      "built": "369,457"
+    },
+    {
+      "kind": "style",
+      "text": "30",
+      "prop": "font",
+      "mockup": "ui-monospace",
+      "built": "system-ui"
+    },
+    {
+      "kind": "style",
+      "text": "30",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "30",
+      "prop": "position",
+      "mockup": "1168,530",
+      "built": "621,457"
+    },
+    {
+      "kind": "style",
+      "text": "7",
+      "prop": "font",
+      "mockup": "ui-monospace",
+      "built": "system-ui"
+    },
+    {
+      "kind": "style",
+      "text": "7",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "7",
+      "prop": "position",
+      "mockup": "1245,530",
+      "built": "877,457"
+    },
+    {
+      "kind": "style",
+      "text": "14",
+      "prop": "font",
+      "mockup": "ui-monospace",
+      "built": "system-ui"
+    },
+    {
+      "kind": "style",
+      "text": "14",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "14",
+      "prop": "position",
+      "mockup": "1320,530",
+      "built": "1126,457"
+    },
+    {
+      "kind": "style",
+      "text": "19",
+      "prop": "font",
+      "mockup": "ui-monospace",
+      "built": "system-ui"
+    },
+    {
+      "kind": "style",
+      "text": "19",
+      "prop": "color",
+      "mockup": "rgb(154, 163, 175)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "19",
+      "prop": "position",
+      "mockup": "1375,530",
+      "built": "1306,457"
+    },
+    {
+      "kind": "style",
+      "text": "Your hours",
+      "prop": "position",
+      "mockup": "1064,563",
+      "built": "1312,187"
+    },
+    {
+      "kind": "missing",
+      "text": "Signed in with Microsoft",
+      "mockup": "span at 353,868"
+    },
+    {
+      "kind": "extra",
+      "text": "Record a time entry",
+      "built": "a at 12,102"
+    },
+    {
+      "kind": "extra",
+      "text": "Mon 23 Nov 2026 – Sun 20 Dec 2026",
+      "built": "span at 293,200"
+    },
+    {
+      "kind": "extra",
+      "text": "Holiday marks are unavailable",
+      "built": "div at 343,241"
+    },
+    {
+      "kind": "extra",
+      "text": "24",
+      "built": "tspan at 405,457"
+    },
+    {
+      "kind": "extra",
+      "text": "25",
+      "built": "tspan at 441,457"
+    },
+    {
+      "kind": "extra",
+      "text": "26",
+      "built": "tspan at 477,457"
+    },
+    {
+      "kind": "extra",
+      "text": "27",
+      "built": "tspan at 513,457"
+    },
+    {
+      "kind": "extra",
+      "text": "28",
+      "built": "tspan at 549,457"
+    },
+    {
+      "kind": "extra",
+      "text": "29",
+      "built": "tspan at 585,457"
+    },
+    {
+      "kind": "extra",
+      "text": "1",
+      "built": "tspan at 661,457"
+    },
+    {
+      "kind": "extra",
+      "text": "2",
+      "built": "tspan at 697,457"
+    },
+    {
+      "kind": "extra",
+      "text": "4",
+      "built": "tspan at 769,457"
+    },
+    {
+      "kind": "extra",
+      "text": "5",
+      "built": "tspan at 805,457"
+    },
+    {
+      "kind": "extra",
+      "text": "8",
+      "built": "tspan at 913,457"
+    },
+    {
+      "kind": "extra",
+      "text": "10",
+      "built": "tspan at 981,457"
+    },
+    {
+      "kind": "extra",
+      "text": "11",
+      "built": "tspan at 1017,457"
+    },
+    {
+      "kind": "extra",
+      "text": "13",
+      "built": "tspan at 1090,457"
+    },
+    {
+      "kind": "extra",
+      "text": "15",
+      "built": "tspan at 1162,457"
+    },
+    {
+      "kind": "extra",
+      "text": "16",
+      "built": "tspan at 1198,457"
+    },
+    {
+      "kind": "extra",
+      "text": "17",
+      "built": "tspan at 1234,457"
+    },
+    {
+      "kind": "extra",
+      "text": "18",
+      "built": "tspan at 1270,457"
+    },
+    {
+      "kind": "extra",
+      "text": "20",
+      "built": "tspan at 1342,457"
+    },
+    {
+      "kind": "extra",
+      "text": "0.0…",
+      "built": "tspan at 320,374"
+    },
+    {
+      "kind": "extra",
+      "text": "Your entries",
+      "built": "h2 at 293,545"
+    },
+    {
+      "kind": "extra",
+      "text": "0 entries · entries in a locked week can’t be added or changed",
+      "built": "span at 293,572"
+    },
+    {
+      "kind": "extra",
+      "text": "Date",
+      "built": "div at 283,622"
+    },
+    {
+      "kind": "extra",
+      "text": "Sort Date in ascending order",
+      "built": "button at 314,617"
+    },
+    {
+      "kind": "extra",
+      "text": "Hours",
+      "built": "div at 527,622"
+    },
+    {
+      "kind": "extra",
+      "text": "Note",
+      "built": "div at 583,622"
+    },
+    {
+      "kind": "extra",
+      "text": "Status",
+      "built": "div at 1297,622"
+    },
+    {
+      "kind": "extra",
+      "text": "Rows per page:",
+      "built": "p at 1069,780"
+    },
+    {
+      "kind": "extra",
+      "text": "0–0 of 0",
+      "built": "p at 1252,780"
+    },
+    {
+      "kind": "extra",
+      "text": "Go to previous page",
+      "built": "button at 1325,770"
+    },
+    {
+      "kind": "extra",
+      "text": "Go to next page",
+      "built": "button at 1365,770"
+    }
+  ]
+}

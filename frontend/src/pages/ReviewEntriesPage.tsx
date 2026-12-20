@@ -57,7 +57,8 @@ function LockWeekDialog({ open, onClose }: { open: boolean; onClose: () => void 
       aria-labelledby="lock-title"
       aria-describedby="lock-warning"
       fullWidth
-      maxWidth="xs"
+      maxWidth={false}
+      slotProps={{ paper: { sx: { maxWidth: 520 } } }}
     >
       <DialogTitle id="lock-title">Lock a week</DialogTitle>
       <DialogContent>
@@ -82,7 +83,7 @@ function LockWeekDialog({ open, onClose }: { open: boolean; onClose: () => void 
             </MenuItem>
           ))}
         </TextField>
-        <Alert severity="error" id="lock-warning" icon={false} sx={{ mt: 2 }}>
+        <Alert severity="warning" id="lock-warning" sx={{ mt: 2 }}>
           <b>Locking can’t be undone.</b> Nobody, including Admins, will be able to add or change
           entries dated {formatDay(monday, true)} – {formatDay(sunday, true)}. Those entries stay
           visible, marked Locked.
