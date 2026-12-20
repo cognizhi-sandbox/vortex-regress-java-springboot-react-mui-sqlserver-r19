@@ -27,6 +27,7 @@ import { useState } from "react";
 import { Link as RouterLink } from "react-router";
 
 import { RequireSignIn } from "../auth/RequireSignIn";
+import { useSignIn } from "../auth/session";
 import { EmptyFrame } from "../components/EmptyFrame";
 import { ErrorFrame } from "../components/ErrorFrame";
 import { LoadingFrame } from "../components/LoadingFrame";
@@ -624,12 +625,18 @@ function ReviewBody() {
 
 /** The Review entries page: the user's entries, hours per day with holidays, and Admin controls. */
 export function ReviewEntriesPage() {
+  const signedIn = useSignIn().isSignedIn;
   return (
     <Container
       maxWidth="lg"
       disableGutters
       sx={{ px: { xs: 2, md: 4 }, py: 3, typography: "body2", lineHeight: 1.5 }}
     >
+      {!signedIn && (
+        <Typography variant="h1" sx={{ fontSize: { xs: "1.375rem", md: "1.5rem" }, mb: 3 }}>
+          Review entries
+        </Typography>
+      )}
       <RequireSignIn>
         <ReviewBody />
       </RequireSignIn>
